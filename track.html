@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track an order — Omnii Robotics</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="track">
+
+<div id="site-header"></div>
+
+<section class="section">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span>Track an order</div>
+    <h1>Track an order</h1>
+    <p class="lede">Your order reference is on the page you saw after paying and in the
+      confirmation email. No account needed.</p>
+    <form class="track-form" data-track-form novalidate>
+      <div><label class="lbl" for="t-ref">Order reference</label>
+        <input class="field" id="t-ref" name="reference" placeholder="OM-XXXXXX"
+               autocomplete="off" spellcheck="false" required></div>
+      <div><label class="lbl" for="t-email">Email you paid with</label>
+        <input class="field" id="t-email" name="email" type="email" autocomplete="email" required></div>
+      <div><button class="btn btn-accent" type="submit">Look up</button></div>
+    </form>
+    <div data-track-result></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 0 131 50" role="img" aria-label="omnii">
+  <!-- Omnii Robotics wordmark. Drawn, not typeset: every letter is a stroke on
+       one 6-unit pen, so the logo needs no font and looks the same everywhere.
+       The o is the Orbit mark: an open ring with one lit node in the gap. The
+       dots of the two i's are lit the same way. Ink is currentColor, so the
+       same file works on light and dark. -->
+  <defs>
+    <linearGradient id="omnii-ai" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="6">
+    <path d="M28.69 24.88 A13.5 13.5 0 1 1 20.62 16.81" stroke-linecap="round"/>
+    <path d="M41 46 V26 A9 9 0 0 1 59 26 V46 M59 26 A9 9 0 0 1 77 26 V46"/>
+    <path d="M87 46 V26 A9 9 0 0 1 105 26 V46"/>
+    <path d="M115 46 V15 M125 46 V15"/>
+  </g>
+  <g fill="url(#omnii-ai)">
+    <circle cx="25.55" cy="19.95" r="4.4"/>
+    <circle cx="115" cy="6.2" r="3.9"/>
+    <circle cx="125" cy="6.2" r="3.9"/>
+  </g>
+</svg>

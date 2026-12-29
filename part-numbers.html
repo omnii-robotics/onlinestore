@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a part number — Omnii Robotics</title>
+<meta name="description" content="What the digits mean in AK80-9, RMD-X8, GIM8108-9, and SG-8021 — decoded supplier by supplier, with what each maker publishes and what they do not.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/part-numbers.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="How to read a part number — Omnii Robotics">
+<meta property="og:description" content="What the digits mean in AK80-9, RMD-X8, GIM8108-9, and SG-8021 — decoded supplier by supplier, with what each maker publishes and what they do not.">
+<meta property="og:url" content="https://omniirobotics.com/part-numbers.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="parts">
+
+<div id="site-header"></div>
+
+<section class="page-head compact">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span>How to read a part number</div>
+    <h1>How to read a part number</h1>
+    <p class="lede">Four makers, four conventions, and none of them explains its
+      own in English. This is what the digits mean, decoded against the parts
+      themselves. Where a maker publishes the rule it says so; where the reading
+      comes from comparing the number with the measured part it says that too,
+      and where there is no rule to be had it says nothing rather than guessing.</p>
+  </div>
+</section>
+
+<div class="wrap pn">
+
+  <section class="pn-sec">
+    <h2>CubeMars</h2>
+
+    <h3>AK, AKE, AKH — geared joint actuators</h3>
+    <div class="decode">
+      <div class="decode-seg"><b>AK</b><span>Family</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>80</b><span>Frame size</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>9</b><span>9:1 reduction</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>V3.0</b><span>Revision</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>KV100</b><span>Speed constant</span></div>
+    </div>
+    <p>The number after the dash is the reduction, and it holds across the whole
+      range: AK40-<b>10</b> is 10:1, AK45-<b>36</b> is 36:1, AK80-<b>64</b> is
+      64:1, AKH70-<b>48</b> is 48:1.</p>
+    <p><strong>The frame size is not the outside diameter.</strong> An AK80 is
+      Ф98 mm across its housing; the 80 describes the motor inside it. Through
+      AK40 to AK80 the two track each other, and then AK10 breaks the pattern
+      entirely — it is not a 10 mm anything, it is a higher-torque motor in the
+      same Ф98 housing as the AK80. Take the number as a series name and read
+      the diameter off the table.</p>
+    <p><strong>KV</strong> is the motor's speed constant in rpm per volt, at the
+      rotor and before the gearbox. A high KV is a fast motor, not a strong one.</p>
+    <p class="pn-gap">CubeMars do not publish what the <b>E</b>, <b>A</b> and
+      <b>H</b> in AKE, AKA and AKH stand for. Each is a distinct family at
+      similar frame sizes, and the reduction still reads off the trailing
+      number. We have asked.</p>
+
+    <h3>RI, RO, GL — frameless and gimbal motors</h3>
+    <div class="decode">
+      <div class="decode-seg"><b>RI</b><span>Inner rotor</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>70</b><span>Frame size</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>KV95</b><span>Speed constant</span></div>
+    </div>
+    <p><b>RI</b> is an inner-rotor frameless motor, <b>RO</b> an outer-rotor
+      one, <b>GL</b> a gimbal motor. The number is again a frame size rather
+      than the diameter you will measure: RI70 is Ф76, RO80 is Ф92.6, GL60 is
+      Ф69. On the RO parts, <b>Lite</b> means no hall sensors and
+      <b>Standard</b> means with them.</p>
+    <p class="pn-gap">The <b>-PH</b> on RI75-PH, RI85-PH and RI115-PH is not
+      explained anywhere we can find.</p>
+  </section>
+
+  <section class="pn-sec">
+    <h2>MyActuator</h2>
+
+    <h3>L, H, FL — direct drive and frameless</h3>
+    <div class="decode">
+      <div class="decode-seg"><b>FL</b><span>Frameless</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>85</b><span>Ф85 mm</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>23</b><span>23 mm stack</span></div>
+    </div>
+    <p>Diameter then stator stack, and it checks out on every part we carry:
+      L-90<b>15</b> and L-90<b>25</b> are both Ф89 with a 15 and a 25 mm stack,
+      FL-85-<b>13</b> and FL-85-<b>23</b> are both Ф85. <b>L</b> is a housed
+      direct-drive motor, <b>H</b> a flatter one, <b>FL</b> a frameless rotor
+      and stator with no housing at all.</p>
+
+    <h3>RH — harmonic joint modules</h3>
+    <p>RH-<b>14</b>, <b>17</b>, <b>20</b>, <b>25</b>, <b>32</b> are harmonic
+      drive component sizes, the same sizes the gearing industry has used for
+      decades, and they step with the part: Ф70, Ф80, Ф90, Ф110, Ф142. Every one
+      of them is 100:1. A trailing <b>-B</b> means a brake on the back.</p>
+
+    <h3 class="pn-gap">RMD-X</h3>
+    <p class="pn-gap">RMD-X8-150 and RMD-X6-60 are Ф96 and Ф80 at 19.6:1, so the
+      trailing number is neither the diameter nor the ratio. MyActuator do not
+      publish what it is and we are not going to invent a reading for it.</p>
+  </section>
+
+  <section class="pn-sec">
+    <h2>SigGear</h2>
+
+    <h3>CPM — cycloidal joint modules</h3>
+    <div class="decode">
+      <div class="decode-seg"><b>CPM</b><span>Cycloidal module</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>100</b><span>Ф100 mm</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>25</b><span>25:1 reduction</span></div>
+    </div>
+    <p>Diameter then reduction, exactly: CPM-<b>78</b>-<b>39</b> is Ф78.7 at
+      39:1, CPM-<b>80</b>-<b>25</b> is Ф80 at 25:1, CPM-<b>100</b>-<b>25</b> is
+      Ф100 at 25:1. The cleanest scheme of the four.</p>
+
+    <h3>SG — planetary joint modules</h3>
+    <p>SG-<b>6010</b> reads as a Ф60 motor on a 10 mm stack and SG-<b>8021</b>
+      as Ф80 on 21 mm, which matches the housings we measure — Ф67 to Ф100 — but
+      SigGear do not print the rule, so treat it as a reading rather than a
+      specification. The trailing letters are versions with different gearing:
+      SG-6010<b>C</b> is 9.67:1 and SG-6010<b>D</b> is 28.13:1 in the same
+      frame.</p>
+  </section>
+
+  <section class="pn-sec">
+    <h2>Steadywin</h2>
+    <div class="decode">
+      <div class="decode-seg"><b>GIM</b><span>Geared module</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>81</b><span>Ф81 motor</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>08</b><span>8 mm stack</span></div>
+      <i class="decode-dash">–</i>
+      <div class="decode-seg"><b>9</b><span>9:1 reduction</span></div>
+    </div>
+    <p>Four digits of motor, then the reduction after the dash. The prefix says
+      what kind of part it is: <b>GIM</b> and <b>WGG</b> are geared joint
+      modules, <b>OT</b> is a hollow-shaft direct drive, <b>DD</b> a direct
+      drive, <b>GB</b> and <b>PM</b> gimbal motors, <b>WK</b> a bare frameless
+      rotor and stator.</p>
+    <p>As everywhere else, the first pair is the motor and not the housing: a
+      GIM8108 is Ф92 on the outside.</p>
+  </section>
+
+  <section class="pn-sec">
+    <h2>Why we leave the spelling alone</h2>
+    <p>AK80-9, RMD-X8-150 and GIM8108-9 are printed on the motor, indexed by
+      search engines and typed into purchase orders exactly as they are. We show
+      them that way, even where a hyphen would read better, because a part
+      number that exists only on our pages is a part number nobody else can
+      match to an invoice.</p>
+    <p>Our search box ignores punctuation on both sides, so
+      <a href="select.html">the table</a> finds a part whichever way you type
+      it.</p>
+  </section>
+
+</div>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

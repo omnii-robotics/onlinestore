@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The Orbit mark, white on an ink tile so it holds up in a browser tab. -->
+  <defs>
+    <linearGradient id="omnii-ai" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#14181f"/>
+  <path d="M50.79 25.16 A20 20 0 1 1 38.84 13.21" fill="none" stroke="#fff"
+        stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="46.14" cy="17.86" r="6.2" fill="url(#omnii-ai)"/>
+</svg>
