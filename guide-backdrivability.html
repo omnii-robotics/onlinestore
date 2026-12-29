@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backdrivability, and how to measure it — Omnii Robotics</title>
+<meta name="description" content="Three things that push back, and two bench tests that need only a luggage scale and a stopwatch.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/guide-backdrivability.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="Backdrivability, and how to measure it — Omnii Robotics">
+<meta property="og:description" content="Three things that push back, and two bench tests that need only a luggage scale and a stopwatch.">
+<meta property="og:url" content="https://omniirobotics.com/guide-backdrivability.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span><a href="insights.html">Insights</a><span>/</span>Backdrivability, and how to measure it</div>
+
+    <h1>Backdrivability, and how to measure it</h1>
+    <p class="muted">Omnii Robotics &middot; December 29, 2026</p>
+    <p class="lede">Can the world push your joint back? The answer shapes safety, impact and
+      force control, and it is almost never on the data sheet. You can measure it in an
+      afternoon with a luggage scale.</p>
+
+    <h2>1. Three things push back</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Source</th><th>You feel it when</th><th>Grows with gear ratio <i>N</i></th></tr></thead>
+      <tbody>
+        <tr><td>Friction</td><td>You start to move the joint, however slowly</td><td>Roughly <i>N</i>, more with extra gear stages</td></tr>
+        <tr><td>Rotor inertia</td><td>You speed the joint up, or something hits it</td><td><i>N</i>&sup2;</td></tr>
+        <tr><td>Motor drag, magnetic or electrical</td><td>You move it steadily with the driver on or the leads shorted</td><td><i>N</i> for cogging, <i>N</i>&sup2; for electrical braking</td></tr>
+      </tbody>
+    </table></div>
+    <p>They are different problems. Friction hides small forces. Inertia makes impacts hard. A joint can
+      turn easily by hand and still hit like a hammer.</p>
+
+    <h2>2. Gears do not work equally well both ways</h2>
+    <p>An efficient gearbox is nearly as efficient backwards. A poor one is far worse. In the simplest
+      model, where losses grow with load, the backward efficiency is:</p>
+    <p class="eq">backward efficiency = 2 &minus; 1 &divide; forward efficiency</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Forward</th><th>Backward</th></tr></thead>
+      <tbody>
+        <tr><td>95%</td><td>95%</td></tr>
+        <tr><td>90%</td><td>89%</td></tr>
+        <tr><td>80%</td><td>75%</td></tr>
+        <tr><td>70%</td><td>57%</td></tr>
+        <tr><td>60%</td><td>33%</td></tr>
+        <tr><td>50%</td><td>0%: it locks</td></tr>
+      </tbody>
+    </table></div>
+    <p>That is why a gearbox that looks fine at 70% feels stuck when you push it, and why a worm gear below 50% can hold a
+      load with the power off. Real gears also have some friction at zero load, so expect worse at small
+      torques.</p>
+
+    <h2>3. Measure friction with a luggage scale</h2>
+    <ul class="doc-list">
+      <li>Bolt a lever to the output. Lay the joint down so that the lever sweeps level with the
+        floor, and gravity drops out.</li>
+      <li>Switch the driver off, with the motor leads open.</li>
+      <li>Pull at a right angle to the lever, 200 mm from the center. Note the force when it just starts
+        to move, then the force that keeps it moving slowly.</li>
+      <li>Repeat in both directions and at eight positions around the turn. Gears vary with
+        position.</li>
+      <li>Do it cold, then again after ten minutes of running. Grease thins as it warms.</li>
+    </ul>
+    <p class="eq">backdrive torque = force &times; lever length</p>
+    <p>A reading of 3 N at 200 mm is 0.6 N&middot;m. For comparison, one 2026 paper measured 0.52 and
+      0.59 N&middot;m on two 3D-printed 14:1 planetary gearboxes, at about 91% and 87% efficiency. Divide your result by rated torque:
+      a joint rated for 20 N&middot;m that takes 0.6 N&middot;m to turn loses 3% of its range to friction.</p>
+
+    <h2>4. Measure inertia with a pendulum</h2>
+    <p>If the joint is free enough to swing, hang a known weight on the lever, let it swing through a small angle,
+      and time ten swings. The rotor makes it slower:</p>
+    <p class="eq">period = 2&pi; &times; &radic;((m L&sup2; + J) &divide; (m g L))</p>
+    <p>With 1 kg at 300 mm on a light lever:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Reflected inertia <i>J</i></th><th>Time for ten swings</th></tr></thead>
+      <tbody>
+        <tr><td>None</td><td>11.0 s</td></tr>
+        <tr><td>0.0081 kg&middot;m&sup2; (a small rotor through 9:1)</td><td>11.5 s</td></tr>
+        <tr><td>0.04 kg&middot;m&sup2; (the same rotor through 20:1)</td><td>13.2 s</td></tr>
+      </tbody>
+    </table></div>
+    <p>If it stops within two swings, friction is too high for this test. That is an answer in
+      itself.</p>
+
+    <h2>5. What it means for force sensing</h2>
+    <p>Many robots estimate the force at the foot or hand from motor current. Friction sets the smallest
+      force they can see. With 0.6 N&middot;m of friction at the joint and a 300 mm link, a push below
+      2 N at the end can be invisible. If your task needs finer touch, you need a torque sensor at
+      the output, a force sensor at the tip, or a gear with less friction.</p>
+
+    <h2>6. How the gear types compare</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Gear</th><th>Pushed by hand</th><th>Watch for</th></tr></thead>
+      <tbody>
+        <tr><td>Single-stage planetary</td><td>Easy</td><td>Backlash, and limited ratio in one stage</td></tr>
+        <tr><td>Multi-stage or compound planetary</td><td>Harder with each stage</td><td>Efficiency falls as torque per kilogram rises</td></tr>
+        <tr><td>Cycloidal</td><td>Depends on ratio and size</td><td>Torque ripple, which current-based sensing must correct</td></tr>
+        <tr><td>Harmonic</td><td>Hard at the usual 50:1 to 160:1</td><td>Friction changes with load and temperature</td></tr>
+      </tbody>
+    </table></div>
+    <p>Low backdrive torque is not always the goal. A joint that must hold a camera or a heavy arm with the
+      power off is better with friction, or with a brake.</p>
+    <p style="margin-top:24px"><a class="btn btn-line" href="select.html?t=qdd">See low-ratio actuators</a>
+      <a class="btn btn-line" href="contact.html">Ask an engineer</a></p>
+
+    <h2>Sources and further reading</h2>
+    <ul class="doc-list">
+      <li>P. M. Wensing and others, <a href="https://dspace.mit.edu/handle/1721.1/119863">Proprioceptive Actuator Design in the MIT Cheetah</a>, IEEE Transactions on Robotics, 2017. Defines an impact mitigation factor, a measure of backdrivability at impact.</li>
+      <li>A. Zhu, Y. Tanaka, F. Rafeedi and D. Hong, <a href="https://arxiv.org/abs/2410.16591">Cycloidal Quasi-Direct Drive Actuator Designs with Learning-based Torque Estimation for Legged Robotics</a>, 2025.</li>
+      <li>D. Kapa, A. Singh and others, <a href="https://arxiv.org/abs/2611.24142">BiPathCPG: A Novel Load-Sharing Design Architecture for Compound Planetary Gearboxes</a>, 2026. Source of the 14:1 measurements.</li>
+      <li>A. Singh and others, <a href="https://arxiv.org/abs/2506.16356">Comparison between External and Internal Single Stage Planetary gearbox actuators for legged robots</a>, 2025.</li>
+    </ul>
+    <p class="muted">We sell actuators of all these types.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

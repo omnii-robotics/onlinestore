@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many demonstrations does a robot need? — Omnii Robotics</title>
+<meta name="description" content="What published experiments found, what it costs in hours, and how many tests to run before you believe a result.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/guide-robot-data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="How many demonstrations does a robot need? — Omnii Robotics">
+<meta property="og:description" content="What published experiments found, what it costs in hours, and how many tests to run before you believe a result.">
+<meta property="og:url" content="https://omniirobotics.com/guide-robot-data.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span><a href="insights.html">Insights</a><span>/</span>How many demonstrations does a robot need?</div>
+
+    <h1>How many demonstrations does a robot need?</h1>
+    <p class="muted">Omnii Robotics &middot; December 29, 2026</p>
+    <p class="lede">Teaching a robot by showing it is now within reach of a small lab. Before you buy
+      hardware, it helps to know how much showing is involved. Here is what published
+      experiments found.</p>
+
+    <h2>1. The short answer</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>You want</th><th>Plan for about</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>One task, one place, the same objects</td><td>50 to 100 demonstrations</td><td>ALOHA; low-cost arm study</td></tr>
+        <tr><td>One task, new rooms and new objects</td><td>1,600: 32 places, one object in each, 50 demonstrations per place</td><td>Data scaling study</td></tr>
+        <tr><td>A delicate task that depends on seeing small details</td><td>More than 50, and perhaps better cameras first</td><td>ALOHA&rsquo;s failure case</td></tr>
+      </tbody>
+    </table></div>
+    <p>These are starting points from particular robots and tasks, not guarantees.</p>
+
+    <h2>2. What the experiments showed</h2>
+    <p><b>Fifty can be enough.</b> The ALOHA team at Stanford recorded 50 demonstrations for most tasks
+      (100 for one), about 10 to 20 minutes of robot data each, and reported 80 to 90% success on tasks such as slotting a
+      battery. With resets and mistakes, collecting took 30 to 60 minutes per task.</p>
+    <p><b>Fifty can also fail completely.</b> The same team tried to unwrap candy. The robot picked it up 10
+      times out of 10 and unwrapped it 0 times out of 10. They blamed perception and too little data: the
+      seam to pull could be anywhere.</p>
+    <p><b>There is a cliff at the low end.</b> A 2026 study on a low-cost arm trained one method, ACT, on growing
+      sets. With 12 demonstrations it succeeded 1 time in 40. With 100, it succeeded 37 times in 40. If a small trial fails,
+      that does not prove the task is impossible.</p>
+    <p><b>Variety beats repetition.</b> A study with more than 40,000 demonstrations found that new places and
+      new objects matter far more than more takes of the same scene. Past about 50 per place, extra
+      takes added little.</p>
+
+    <h2>3. What that costs in time</h2>
+    <p>At ALOHA&rsquo;s pace, one demonstration takes about 36 to 72 seconds with its reset:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Demonstrations</th><th>Hours of work</th></tr></thead>
+      <tbody>
+        <tr><td>50</td><td>0.5 to 1</td></tr>
+        <tr><td>100</td><td>1.0 to 2</td></tr>
+        <tr><td>400</td><td>4.0 to 8</td></tr>
+        <tr><td>1,600</td><td>16 to 32</td></tr>
+      </tbody>
+    </table></div>
+    <p>Most of that is resetting the scene. A tray, a fixture or a second person to reset often saves more time than a
+      faster robot. The larger study collected its data with handheld grippers instead of a robot: four people
+      gathered enough for two tasks in one afternoon.</p>
+
+    <h2>4. Test enough before you believe it</h2>
+    <p>The low-cost arm study ran the same trained model twice, ten tries each time. The two scores differed by 2 out of 10 on
+      average, with nothing changed. Here is the range the true success rate can sit in when you
+      see 80%:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Result</th><th>True rate, 95% range</th></tr></thead>
+      <tbody>
+        <tr><td>8 of 10</td><td>49% to 94%</td></tr>
+        <tr><td>16 of 20</td><td>58% to 92%</td></tr>
+        <tr><td>40 of 50</td><td>67% to 89%</td></tr>
+        <tr><td>80 of 100</td><td>71% to 87%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ten tries cannot tell a 60% robot from a 90% robot. Use at least 50 to compare two methods, and
+      mix their order so that light and wear affect both equally.</p>
+
+    <h2>5. Hardware choices that decide data quality</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Choice</th><th>What to check</th></tr></thead>
+      <tbody>
+        <tr><td>Way of teaching</td><td>Leader arms give joint angles directly. Gloves suit five-finger hands. Handheld grippers are fast but record no robot</td></tr>
+        <tr><td>Timing</td><td>Cameras, joints and touch must share one clock. A 50 ms error at 0.5 m/s is 25 mm</td></tr>
+        <tr><td>Cameras</td><td>One fixed and one on each wrist is a common start. Lock exposure and focus</td></tr>
+        <tr><td>Touch</td><td>Record it from the first day if you may ever use it. You cannot add it later</td></tr>
+        <tr><td>Storage</td><td>Three 640 &times; 480 color cameras at 30 frames a second make 83 MB a second before compression</td></tr>
+        <tr><td>Repeatability</td><td>Bolt everything down. A camera moved by 1 cm can undo a week</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>6. A first week that works</h2>
+    <ul class="doc-list">
+      <li>Choose a task that a person can do in under 15 seconds through the robot.</li>
+      <li>Record 50 demonstrations. Trim the still moments at the start: in the low-cost arm study one method hardly
+        ever began to move until that was done.</li>
+      <li>Train, then run 20 tries and write down <i>where</i> each one failed: reaching, grasping or placing.</li>
+      <li>Record 50 more that cover the failures. Then add new objects and places.</li>
+    </ul>
+    <p style="margin-top:24px"><a class="btn btn-line" href="robots.html#arm">See arms for teleoperation</a>
+      <a class="btn btn-line" href="contact.html">Ask an engineer</a></p>
+
+    <h2>Sources and further reading</h2>
+    <ul class="doc-list">
+      <li>T. Z. Zhao, V. Kumar, S. Levine and C. Finn, <a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a> (ALOHA and ACT), 2023.</li>
+      <li>F. Lin, Y. Hu and others, <a href="https://arxiv.org/abs/2410.18647">Data Scaling Laws in Imitation Learning for Robotic Manipulation</a>, ICLR 2025.</li>
+      <li>S. Cowling, <a href="https://arxiv.org/abs/2610.37170">From 12 to 200 Demonstrations: How ACT, Diffusion Policy, SmolVLA and &pi;0.5 Scale on a Low-Cost Arm</a>, 2026. One task, one arm.</li>
+    </ul>
+    <p class="muted">We sell robot arms and hands used for this kind of work.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

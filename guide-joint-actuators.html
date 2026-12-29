@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to choose a joint actuator — Omnii Robotics</title>
+<meta name="description" content="Torque per kilogram for 139 robot actuators by type, plus heat, reflected inertia, torque sensing and speed, with worked examples.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/guide-joint-actuators.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="How to choose a joint actuator — Omnii Robotics">
+<meta property="og:description" content="Torque per kilogram for 139 robot actuators by type, plus heat, reflected inertia, torque sensing and speed, with worked examples.">
+<meta property="og:url" content="https://omniirobotics.com/guide-joint-actuators.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span><a href="insights.html">Insights</a><span>/</span>How to choose a joint actuator</div>
+
+    <h1>How to choose a joint actuator</h1>
+    <p class="muted">Omnii Robotics &middot; December 29, 2026</p>
+    <p class="lede">Torque is the first number on every data sheet, and rarely the one that decides
+      whether a joint works. Here is what to check, with figures from 139 actuators.</p>
+
+    <h2>1. What each type gives you per kilogram</h2>
+    <p>We took every actuator in <a href="select.html">our table</a> whose maker publishes rated
+      torque, peak torque and weight, and compared the middle value of each group.</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Type</th><th>Count</th><th>Rated torque per kg</th><th>Peak torque per kg</th></tr></thead>
+      <tbody>
+        <tr><td>Direct drive</td><td>27</td><td>2.1 N&middot;m</td><td>4.8 N&middot;m</td></tr>
+        <tr><td>Gimbal motor</td><td>8</td><td>2.3 N&middot;m</td><td>6.5 N&middot;m</td></tr>
+        <tr><td>Frameless motor</td><td>23</td><td>3.3 N&middot;m</td><td>9.7 N&middot;m</td></tr>
+        <tr><td>Planetary, up to 10:1</td><td>41</td><td>14.9 N&middot;m</td><td>46.4 N&middot;m</td></tr>
+        <tr><td>Planetary, 10:1 to 25:1</td><td>9</td><td>30.7 N&middot;m</td><td>92.5 N&middot;m</td></tr>
+        <tr><td>Planetary, above 25:1</td><td>21</td><td>32.0 N&middot;m</td><td>96.3 N&middot;m</td></tr>
+        <tr><td>Cycloidal</td><td>5</td><td>23.3 N&middot;m</td><td>86.7 N&middot;m</td></tr>
+        <tr><td>Harmonic</td><td>5</td><td>34.5 N&middot;m</td><td>53.0 N&middot;m</td></tr>
+      </tbody>
+    </table></div>
+    <p>Three things stand out:</p>
+    <ul class="doc-list">
+      <li><b>Gears buy torque, up to a point.</b> Going from direct drive to a low-ratio planetary
+        gives about seven times the rated torque per kilogram. Above 25:1 the middle value hardly
+        moves.</li>
+      <li><b>Harmonic drives are strong but have little in reserve.</b> Their peak is about 1.5
+        times rated. For planetary units it is about 3 times.</li>
+      <li><b>Frameless motors look worse than they are.</b> You buy no housing or gear, so the joint you build
+        around one decides the real figure.</li>
+    </ul>
+    <p class="muted">Makers rate at different voltages and temperatures, and the harmonic and
+      cycloidal groups have only five units each. Read this as a pattern, not a ranking.</p>
+
+    <h2>2. Rated and peak: heat decides</h2>
+    <p>Motor torque follows current, and heat follows the square of current. At three times rated
+      torque the windings make about nine times the heat, so peak torque lasts seconds, not
+      minutes.</p>
+    <p>For a joint that works in bursts, compare the root-mean-square torque with the rated value.
+      Say a leg joint needs 30 N&middot;m for 0.3 s of each step and 8 N&middot;m for the other
+      0.7 s:</p>
+    <p class="eq">&radic;(0.3 &times; 30&sup2; + 0.7 &times; 8&sup2;) = 17.7 N&middot;m</p>
+    <p>An actuator rated for 18 N&middot;m only just covers it, although the average is
+      14.6 N&middot;m. Then check separately that its peak is above 30 N&middot;m.</p>
+
+    <h2>3. Reflected inertia: the number data sheets leave out</h2>
+    <p>Push on a geared joint and you must also spin its rotor. Through a gear ratio <i>N</i>, the
+      rotor feels <i>N</i>&sup2; times heavier. For a rotor of 0.0001 kg&middot;m&sup2;:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Gear ratio</th><th>Inertia felt at the joint</th></tr></thead>
+      <tbody>
+        <tr><td>1:1</td><td>0.0001 kg&middot;m&sup2;</td></tr>
+        <tr><td>6:1</td><td>0.0036 kg&middot;m&sup2;</td></tr>
+        <tr><td>10:1</td><td>0.01 kg&middot;m&sup2;</td></tr>
+        <tr><td>50:1</td><td>0.25 kg&middot;m&sup2;</td></tr>
+        <tr><td>100:1</td><td>1 kg&middot;m&sup2;</td></tr>
+      </tbody>
+    </table></div>
+    <p>For scale, a 2 kg mass at the end of a 300 mm link is 0.18 kg&middot;m&sup2;. At 6:1 the rotor
+      disappears next to it. At 100:1 the rotor is more than five times larger than the limb it
+      moves.</p>
+    <p>That is what you feel when a robot is stiff to push, and what breaks gears when a foot hits
+      the ground. The team behind the MIT Cheetah made this the center of their design: a large
+      motor with a low ratio, so that impacts pass through the joint, and contact force can be
+      controlled at the joint without a spring. Low-ratio planetary joints are often called
+      quasi-direct drive for this reason.</p>
+    <p>The price is heat. A low ratio needs more motor torque for the same output, so holding still
+      under load wastes more power.</p>
+
+    <h2>4. Can you sense torque from motor current?</h2>
+    <p>With a low ratio and an efficient gear, motor current gives a usable estimate of output
+      torque. With a high ratio, friction in the gear hides small forces, and it differs
+      between pushing and being pushed. If you need fine force control through a harmonic drive,
+      plan for a torque sensor at the output.</p>
+    <p>It matters for learning too. A simulator models a low-friction joint well. Friction that
+      changes with load, temperature and wear is much harder to match, and a policy trained
+      without it may fail on the robot.</p>
+
+    <h2>5. Speed: check it at your voltage</h2>
+    <p class="eq">no-load output speed = KV &times; voltage &divide; gear ratio</p>
+    <p>A 100 KV motor on 48 V through 9:1 reaches about 533 rpm with no load. On 24 V it reaches
+      half that. Speed falls further as torque rises, so ask for the torque-speed curve, not
+      two separate maximums. No actuator gives peak torque at top speed.</p>
+
+    <h2>6. Which type for which joint?</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Joint</th><th>Usually</th><th>Because</th></tr></thead>
+      <tbody>
+        <tr><td>Humanoid or quadruped leg</td><td>Planetary, about 6:1 to 20:1</td><td>Survives impacts and can be pushed back</td></tr>
+        <tr><td>Wearable robot</td><td>Low-ratio planetary</td><td>The person must be able to move it, even with the power off</td></tr>
+        <tr><td>Precise robot arm</td><td>Harmonic</td><td>Almost no backlash, and compact</td></tr>
+        <tr><td>Heavy or shock-loaded joint</td><td>Cycloidal</td><td>Many teeth or rollers share the load</td></tr>
+        <tr><td>Camera or sensor mount</td><td>Gimbal or direct drive</td><td>Smooth, with no gear play</td></tr>
+        <tr><td>Your own compact joint</td><td>Frameless</td><td>You choose the bearing, gear and housing</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>7. Eight questions for any data sheet</h2>
+    <ul class="doc-list">
+      <li>At what voltage, room temperature and mounting was rated torque measured?</li>
+      <li>How many seconds does peak torque last?</li>
+      <li>What is the rotor inertia, or the reflected inertia at the output?</li>
+      <li>What torque does it take to turn the output by hand, with the power off?</li>
+      <li>How much backlash, new and after the life test?</li>
+      <li>What sideways load can the output bearing take?</li>
+      <li>Is there an encoder on the output, or only on the motor?</li>
+      <li>Which bus does it use, and how fast can you command torque?</li>
+    </ul>
+    <p>If a maker cannot answer the first two, treat the torque figures as advertising.</p>
+    <p style="margin-top:24px"><a class="btn btn-line" href="select.html">Sort 149 actuators by any figure</a>
+      <a class="btn btn-line" href="contact.html">Ask an engineer</a></p>
+
+    <h2>Sources and further reading</h2>
+    <ul class="doc-list">
+      <li>P. M. Wensing, A. Wang, S. Seok, D. Otten, J. Lang and S. Kim,
+        <a href="https://dspace.mit.edu/handle/1721.1/119863">Proprioceptive Actuator Design in the MIT Cheetah</a>,
+        IEEE Transactions on Robotics, 2017.</li>
+      <li>Torque and weight figures: the makers&rsquo; data sheets, as listed in
+        <a href="select.html">our actuator table</a> on December 29, 2026. Versions with the same
+        torque, weight and ratio are counted once.</li>
+    </ul>
+    <p class="muted">We sell the actuators in that table.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

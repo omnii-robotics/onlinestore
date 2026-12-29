@@ -314,11 +314,11 @@
 }
 
 .kinds { padding: 56px 0 24px; }
-.kind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.kind-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .kind-tile { color: var(--ink); text-decoration: none; display: block; }
 .kind-tile:hover { text-decoration: none; }
 .kind-plate {
-  background: #f3f4f6; aspect-ratio: 4 / 5; display: grid; place-items: center;
+  background: #f3f4f6; aspect-ratio: 4 / 5; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center;
   padding: 28px; overflow: hidden; transition: background .2s;
 }
 .kind-tile:hover .kind-plate { background: #eceef1; }
@@ -327,7 +327,7 @@
 .kind-tile h3 { font-size: 21px; margin: 16px 0 4px; }
 .kind-tile p { font-size: 14px; color: var(--ink-3); margin: 0 0 6px; }
 .kind-count { font-size: 14px; font-weight: 600; }
-@media (max-width: 1000px) { .kind-grid { grid-template-columns: repeat(2, 1fr); } }
+
 
 .act-band { border-top: 1px solid var(--line-soft); }
 .act-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 26px; }
@@ -440,3 +440,13 @@
 .insight b { display: block; font-size: 19px; color: var(--ink); margin: 4px 0 6px; }
 @media (max-width: 480px) { .insight img { width: 72px; height: 72px; } }
 @media (min-width: 901px) and (max-width: 960px) { .hdr-bar .brand > span { display: none; } }
+.tbl { overflow-x: auto; margin: 6px 0 16px; }
+.tbl .doc-table { margin: 0; }
+.tbl th, .tbl td { padding-right: 18px; }
+.doc .eq { background: #f7f8f9; border-radius: var(--radius-sm); padding: 12px 16px; color: var(--ink); }
+@media (max-width: 640px) {
+  .kind-grid { gap: 10px; }
+  .kind-plate { padding: 8px; }
+  .kind-tile h3 { font-size: 15px; }
+  .kind-tile p { font-size: 12px; }
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitting a hand to a robot arm — Omnii Robotics</title>
+<meta name="description" content="Bolts, payload, voltage drop, network traffic and cables, with the sums worked out.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/guide-hand-on-arm.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="Fitting a hand to a robot arm — Omnii Robotics">
+<meta property="og:description" content="Bolts, payload, voltage drop, network traffic and cables, with the sums worked out.">
+<meta property="og:url" content="https://omniirobotics.com/guide-hand-on-arm.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span><a href="insights.html">Insights</a><span>/</span>Fitting a hand to a robot arm</div>
+
+    <h1>Fitting a hand to a robot arm</h1>
+    <p class="muted">Omnii Robotics &middot; December 29, 2026</p>
+    <p class="lede">The hand works on the bench and the arm works on its own. Most lost weeks come from
+      the 50 millimeters between them. Check these five things before you order either one.</p>
+
+    <h2>1. Bolts: the flange has a name</h2>
+    <p>Many small robot arms use the pattern ISO 9409-1-50-4-M6: four M6 screws on a 50 mm circle.
+      If both sides use it, they bolt together. If one side does not, you need an adapter plate, and it adds weight
+      and moves the hand further out. Humanoids often have their own pattern, so ask for the
+      drawing. Check the locating pin and the cable exit as well as the screws.</p>
+
+    <h2>2. Payload: do the subtraction</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Example</th><th>Mass</th></tr></thead>
+      <tbody>
+        <tr><td>Arm payload</td><td>3.00 kg</td></tr>
+        <tr><td>Five-finger hand</td><td>&minus; 0.88 kg</td></tr>
+        <tr><td>Adapter plate</td><td>&minus; 0.15 kg</td></tr>
+        <tr><td>Cables and clips on the wrist</td><td>&minus; 0.10 kg</td></tr>
+        <tr><td><b>Left for the object</b></td><td><b>1.87 kg</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>Then check torque at the wrist, not only mass. Makers publish a payload diagram that shows how the limit falls with
+      distance from the flange. Enter the hand&rsquo;s mass and center of mass in the arm&rsquo;s settings too. If you
+      do not, the arm may drift in hand-guiding mode or stop for a collision that never happened.</p>
+
+    <h2>3. Power: thin wires steal voltage</h2>
+    <p>Suppose a 24 V hand can draw 10 A at peak, through a 3 m cable. The current travels there and back,
+      so 6 m of wire counts:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Wire</th><th>Voltage lost at 10 A</th><th>Left at the hand</th></tr></thead>
+      <tbody>
+        <tr><td>22 AWG</td><td>3.2 V</td><td>20.8 V</td></tr>
+        <tr><td>20 AWG</td><td>2.0 V</td><td>22.0 V</td></tr>
+        <tr><td>18 AWG</td><td>1.3 V</td><td>22.7 V</td></tr>
+        <tr><td>16 AWG</td><td>0.8 V</td><td>23.2 V</td></tr>
+      </tbody>
+    </table></div>
+    <p>A hand that resets only when it squeezes hard usually has this problem. Many arms also limit the current at
+      the wrist connector to an amp or two, so the hand often needs its own supply and cable. On a humanoid with a 48 V battery,
+      plan for a converter that can deliver the peak, not the average.</p>
+
+    <h2>4. Data: count the bits</h2>
+    <p>Say each of 20 joints needs one command and one reply per cycle, as separate classic CAN messages of about 130 bits
+      each:</p>
+    <p class="eq">bits per second = 20 &times; 2 &times; 130 &times; cycles per second</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Update rate</th><th>Traffic</th><th>Fits on 1 Mbit/s CAN?</th></tr></thead>
+      <tbody>
+        <tr><td>100 Hz</td><td>0.5 Mbit/s</td><td>Yes, about half full</td></tr>
+        <tr><td>250 Hz</td><td>1.3 Mbit/s</td><td>No</td></tr>
+        <tr><td>500 Hz</td><td>2.6 Mbit/s</td><td>No</td></tr>
+        <tr><td>1000 Hz</td><td>5.2 Mbit/s</td><td>No</td></tr>
+      </tbody>
+    </table></div>
+    <p>This is why fast hands use Ethernet or EtherCAT, pack several joints into one message, or use CAN FD. If your
+      robot offers only CAN at the wrist and the hand speaks Ethernet, you need a cable along the
+      arm or a small computer at the wrist. Neither is hard, but both take time.</p>
+
+    <h2>5. Cable: the wrist turns, the cable does not</h2>
+    <ul class="doc-list">
+      <li>Leave slack for the full turn of the last joint, then limit that joint in software.</li>
+      <li>Fix the cable on both sides of each joint, so that the connector never takes the pull.</li>
+      <li>Use cable made for constant bending. Ordinary network cable breaks inside.</li>
+      <li>Keep motor power and tactile signals apart. Noise in the touch data often comes from here.</li>
+    </ul>
+
+    <h2>First power-on, in order</h2>
+    <ul class="doc-list">
+      <li>Test the hand on the bench, with the cable you will really use.</li>
+      <li>Mount it with the arm switched off. Turn the wrist by hand or slowly through its full range and watch
+        the cable.</li>
+      <li>Set the mass, the center of mass and the tool point.</li>
+      <li>Press the emergency stop while the hand holds something soft. Does it drop the part or keep its grip? Decide
+        which one you want.</li>
+      <li>Close the hand at full force while you log its supply voltage.</li>
+      <li>Only then move the arm fast.</li>
+    </ul>
+
+    <h2>What to send your supplier</h2>
+    <p>The arm&rsquo;s model and flange drawing, wrist voltage and current limit, the data connection at the wrist, the
+      cable length from base to hand, and your software version. With those five, any good supplier can tell
+      you whether it fits.</p>
+    <p style="margin-top:24px"><a class="btn btn-line" href="services.html">How we help with integration</a>
+      <a class="btn btn-line" href="contact.html">Ask an engineer</a></p>
+
+    <h2>Sources and further reading</h2>
+    <ul class="doc-list">
+      <li>ISO 9409-1, Manipulating industrial robots: mechanical interfaces, part 1, plates.</li>
+      <li>Hand mass, voltage and current in the examples are those of a current five-finger hand, the Tesollo DG-5F-S. The adapter and cable masses are assumptions, so weigh your own.</li>
+      <li>Wire losses use standard copper resistance at room temperature: 53, 33, 21 and 13 milliohms per meter for 22, 20, 18 and 16 AWG.</li>
+    </ul>
+    <p class="muted">We sell robot arms and Tesollo hands.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

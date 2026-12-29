@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a humanoid spec sheet — Omnii Robotics</title>
+<meta name="description" content="Compare strength across sizes, turn runtime into watts, and work out what a fall costs.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/guide-humanoids.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="How to read a humanoid spec sheet — Omnii Robotics">
+<meta property="og:description" content="Compare strength across sizes, turn runtime into watts, and work out what a fall costs.">
+<meta property="og:url" content="https://omniirobotics.com/guide-humanoids.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span><a href="insights.html">Insights</a><span>/</span>How to read a humanoid spec sheet</div>
+
+    <h1>How to read a humanoid spec sheet</h1>
+    <p class="muted">Omnii Robotics &middot; December 29, 2026</p>
+    <p class="lede">Height, degrees of freedom and a video of a backflip will not tell you whether a
+      humanoid suits your work. Five short calculations will tell you more.</p>
+
+    <h2>1. Torque only means something next to size</h2>
+    <p>A taller, heavier robot needs far more torque to do the same thing. To compare robots of different
+      sizes, divide peak joint torque by weight times height:</p>
+    <p class="eq">relative strength = peak torque &divide; (mass &times; 9.81 &times; height)</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Robot</th><th>Height</th><th>Mass</th><th>Peak joint torque</th><th>Relative strength</th><th>Fall energy (section 4)</th></tr></thead>
+      <tbody>
+        <tr><td>Booster T2</td><td>140&nbsp;cm</td><td>42&nbsp;kg</td><td>140 N&middot;m</td><td>0.24</td><td>317 J</td></tr>
+        <tr><td>Booster K1</td><td>95&nbsp;cm</td><td>19.5&nbsp;kg</td><td>60 N&middot;m</td><td>0.33</td><td>100 J</td></tr>
+        <tr><td>HighTorque Mini Hi</td><td>81&nbsp;cm</td><td>21.5&nbsp;kg</td><td>45 N&middot;m</td><td>0.26</td><td>94 J</td></tr>
+        <tr><td>HighTorque Mini Pi Plus</td><td>68&nbsp;cm</td><td>15.4&nbsp;kg</td><td>21 N&middot;m</td><td>0.20</td><td>57 J</td></tr>
+        <tr><td>HighTorque Mini Pi</td><td>50&nbsp;cm</td><td>9&nbsp;kg</td><td>21 N&middot;m</td><td>0.48</td><td>24 J</td></tr>
+      </tbody>
+    </table></div>
+    <p>The largest robot has the most torque, but not the most for its size. The two lightest
+      share the same peak torque, yet one is more than twice as strong for its size, because it has no arms to
+      carry.</p>
+    <p>Two cautions. Makers publish the peak of the strongest joint, usually without saying which one.
+      And peak torque lasts seconds, so this says nothing about standing in a squat all day.</p>
+
+    <h2>2. Runtime: turn it into watts</h2>
+    <p class="eq">average power = battery energy &divide; runtime</p>
+    <p>The T2 has a 48 V, 10 Ah battery, which holds 480 Wh, and its maker states 2 hours of
+      continuous walking. That is about 240 W on average. Now you can plan. Add a computer that draws 100 W
+      and the same battery lasts about 1.4 hours. Add two hands and the figure drops again.</p>
+    <p>Ask at what speed, with what load and on what floor the runtime was measured. Then ask whether
+      the battery can be swapped, and how long it takes to charge. For a day of experiments, those two
+      answers matter more than the runtime.</p>
+
+    <h2>3. Arm payload: ask how far out</h2>
+    <p>A shoulder holds torque, not kilograms. Take 5 kg in one hand, and ignore the weight of the arm:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Distance from the shoulder</th><th>Torque at the shoulder</th></tr></thead>
+      <tbody>
+        <tr><td>200 mm</td><td>10 N&middot;m</td></tr>
+        <tr><td>400 mm</td><td>20 N&middot;m</td></tr>
+        <tr><td>600 mm</td><td>29 N&middot;m</td></tr>
+      </tbody>
+    </table></div>
+    <p>The same 5 kg is three times harder at full reach. A payload figure without a posture is the
+      best case. Any hand or gripper you add counts as payload too.</p>
+
+    <h2>4. It will fall, so plan for it</h2>
+    <p>The last column of the table above is the energy released if the robot drops from standing to the
+      floor, taking its center of mass at 55% of its height. It is an upper limit, because a
+      good controller breaks the fall. For the 42 kg robot it is about 317 J, the same as dropping a
+      10 kg weight from 3.2 m. For the 9 kg robot it is less than a tenth of that.</p>
+    <p>This is the strongest argument for starting small. A small robot can fall many times a day while
+      you develop a controller. A large one needs a gantry, floor mats and a spare-parts plan. Ask which parts
+      break first, what they cost, and whether you can replace them yourself.</p>
+
+    <h2>5. The emergency stop is not simple</h2>
+    <p>On a robot arm, cutting the power is safe: the brakes hold. On a standing humanoid, cutting
+      the power makes it fall. Researchers call this the fail-passive gap, and it is a main reason why
+      certifying humanoids for work next to people is hard.</p>
+    <p>So ask what the stop button does. A soft stop lowers the robot under control. A hard stop
+      cuts the power. You want both, and you want to know which one your remote triggers. An
+      international standard for robots that balance themselves, ISO 25785-1, is being drafted. We
+      found no published version in December 2026. Until there is one, keep people outside the distance the robot can fall.</p>
+
+    <h2>6. What you can program</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Level of access</th><th>You can</th><th>You need it for</th></tr></thead>
+      <tbody>
+        <tr><td>Walking commands</td><td>Send speed and direction</td><td>Demonstrations, navigation, teaching</td></tr>
+        <tr><td>Joint targets</td><td>Command every joint</td><td>Your own arm motions, teleoperation</td></tr>
+        <tr><td>Joint torque and gains</td><td>Close your own control loop</td><td>Reinforcement learning, balance research</td></tr>
+        <tr><td>Raw sensor data</td><td>Read motors, IMU and cameras with time stamps</td><td>Any learning project</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ask for the command rate at each level, and whether a simulation model comes with it that
+      matches the robot you will receive. The edition matters: the
+      cheapest one may have the same body but a smaller computer or battery.</p>
+
+    <h2>Which size for which work?</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Work</th><th>Sensible size</th><th>Because</th></tr></thead>
+      <tbody>
+        <tr><td>Walking and learning research</td><td>50 to 100 cm</td><td>Cheap falls, one person can lift it</td></tr>
+        <tr><td>Teaching and competitions</td><td>50 to 100 cm</td><td>Fits a classroom and a small budget</td></tr>
+        <tr><td>Manipulation at table height</td><td>140 cm and up</td><td>The arms must reach the table</td></tr>
+        <tr><td>Work in spaces built for people</td><td>140 cm and up</td><td>Shelves, doors and tools set the size</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:24px"><a class="btn btn-line" href="robots.html#humanoid">Compare the humanoids we carry</a>
+      <a class="btn btn-line" href="contact.html">Ask an engineer</a></p>
+
+    <h2>Sources and further reading</h2>
+    <ul class="doc-list">
+      <li>C. Ding, T. Cui, L. Wang and C. Wen, <a href="https://arxiv.org/abs/2608.02809">Toward Certified Functional Safety for Industrial Humanoid Robots: The Fail-Passive Gap and a Feasibility Study</a>, 2026.</li>
+      <li>M. Sunbeam, <a href="https://arxiv.org/abs/2511.06796">Human-Level Actuation for Humanoids</a>, 2025. Why peak torque and speed alone say little about a joint.</li>
+      <li>Robot figures: Booster Robotics and HighTorque, as listed on <a href="robots.html#humanoid">our humanoids page</a>.</li>
+    </ul>
+    <p class="muted">We sell the robots in the table.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

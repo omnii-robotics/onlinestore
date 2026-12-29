@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to choose a robot hand — Omnii Robotics</title>
-<meta name="description" content="How to choose a dexterous robot hand: fingers and degrees of freedom, payload, weight at the wrist, sensing, software and the questions to ask before you order.">
+<meta name="description" content="What robot hand data sheets hide: driven joints, fingertip force, friction, wrist load, delay and how many trials prove a grasp. With tables and worked examples.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omnii Robotics">
 <meta property="og:title" content="How to choose a robot hand — Omnii Robotics">
-<meta property="og:description" content="How to choose a dexterous robot hand: fingers and degrees of freedom, payload, weight at the wrist, sensing, software and the questions to ask before you order.">
+<meta property="og:description" content="What robot hand data sheets hide: driven joints, fingertip force, friction, wrist load, delay and how many trials prove a grasp. With tables and worked examples.">
 <meta property="og:url" content="https://omniirobotics.com/guide-robot-hands.html">
 <meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,91 +29,198 @@
 
     <h1>How to choose a robot hand</h1>
     <p class="muted">Omnii Robotics &middot; December 29, 2026</p>
-    <p class="lede">Start from the job, not the data sheet. The best hand is the one that does
-      your task reliably, on the arm you have, for a cost you can defend.</p>
+    <p class="lede">Two hands can share the same headline numbers and behave nothing alike. This
+      guide explains what the numbers hide, with the arithmetic to check them yourself.</p>
 
-    <h2>The short answer</h2>
-    <table class="doc-table">
-      <thead><tr><th>If the job is</th><th>Start with</th></tr></thead>
+    <h2>Start from the job</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>If the job is</th><th>Start with</th><th>Because</th></tr></thead>
       <tbody>
-        <tr><td>Teleoperation, learning from people, turning an object in the hand</td><td>Five fingers</td></tr>
-        <tr><td>Holding and assembling parts of many shapes</td><td>Three or four fingers</td></tr>
-        <tr><td>Picking similar parts again and again</td><td>Two fingers</td></tr>
-        <tr><td>Flat, smooth or fragile parts</td><td>Suction</td></tr>
+        <tr><td>Teleoperation, learning from people, turning an object in the hand</td><td>Five fingers</td><td>Human motion maps onto it directly, and it can move one finger while others hold</td></tr>
+        <tr><td>Holding and assembling parts of many shapes</td><td>Three or four fingers</td><td>Three contacts can already hold most rigid parts firmly</td></tr>
+        <tr><td>Picking similar parts again and again</td><td>Two fingers</td><td>Fewer joints to control, and fewer to repair</td></tr>
+        <tr><td>Flat, smooth or fragile parts</td><td>Suction</td><td>There may be no edge for a finger to hold</td></tr>
       </tbody>
-    </table>
-    <p>Every extra finger adds cost, weight and control work. If a simpler gripper does the job,
-      buy the simpler gripper.</p>
+    </table></div>
+    <p>Every extra finger adds cost, weight and control work. If a simple gripper does the job,
+      buy the simple gripper.</p>
 
-    <h2>1. Degrees of freedom: ask how many are driven</h2>
-    <p>Two hands can both say &ldquo;20 degrees of freedom&rdquo; and behave very differently. In
-      one, a motor drives each joint. In the other, some joints only follow their neighbors. Ask
-      how many joints you can command one by one.</p>
-    <p>Then look at the thumb. If it cannot meet the other fingertips face to face, small parts
-      and tools will be hard to hold, whatever the joint count.</p>
+    <h2>1. Degrees of freedom: count the motors</h2>
+    <p>&ldquo;20 degrees of freedom&rdquo; can mean three different things.</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Joint</th><th>What moves it</th><th>Can you command it alone?</th></tr></thead>
+      <tbody>
+        <tr><td>Driven</td><td>Its own motor</td><td>Yes</td></tr>
+        <tr><td>Coupled</td><td>A gear, link or tendon from another joint</td><td>No, it follows</td></tr>
+        <tr><td>Passive</td><td>A spring, or the object pushing on it</td><td>No</td></tr>
+      </tbody>
+    </table></div>
+    <p>Coupled and passive joints are not a flaw. They let a cheap, light hand wrap around an
+      object without any planning. They are a problem only when your task needs each joint alone,
+      as in-hand manipulation usually does. The Shadow Dexterous Hand, for example, has 24 joints
+      and 20 motors, and its maker says so plainly. Ask for both numbers.</p>
+    <p>Then look at the thumb. If it cannot face the other fingertips, small parts and tools will
+      be hard to hold, whatever the joint count.</p>
 
-    <h2>2. Payload: ask which grasp, and rated or maximum</h2>
-    <ul class="doc-list">
-      <li><b>Pinch or full grasp.</b> Fingers wrapped around an object hold far more than two
-        fingertips can.</li>
-      <li><b>Rated or maximum.</b> Plan with the rated figure. The maximum is a limit, not a
-        working load.</li>
-      <li><b>Your object.</b> Oily, smooth or off-balance parts slip sooner, and so do parts on
-        a fast-moving arm.</li>
-    </ul>
-    <p><b>A quick check.</b> For a two-finger pinch, the force each fingertip needs is about
-      mass &times; 9.8 &times; safety factor &divide; (2 &times; friction). A 1 kg part, a safety
-      factor of 2 and a friction of 0.5 need about 20 N per fingertip, before the arm speeds up.</p>
+    <h2>2. Where the motors sit changes everything</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Design</th><th>Good at</th><th>Costs you</th></tr></thead>
+      <tbody>
+        <tr><td>Motors in the fingers</td><td>Direct control of each joint; a finger can be swapped as a module</td><td>Heavier fingers; heat and gears close to the contact</td></tr>
+        <tr><td>Tendons from the forearm</td><td>Slim, light fingers with many joints</td><td>A bulky forearm; tendons stretch, rub and need adjusting</td></tr>
+        <tr><td>Linkages from a few motors</td><td>Low weight and price; strong, simple grasps</td><td>Few independent motions</td></tr>
+      </tbody>
+    </table></div>
+    <p>Here are five hands on their makers&rsquo; own figures. A dash means the maker&rsquo;s page
+      did not say.</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Hand</th><th>Driven joints</th><th>Drive</th><th>Weight</th><th>Link and rate</th></tr></thead>
+      <tbody>
+        <tr><td>Shadow Dexterous Hand</td><td>20 (24 joints)</td><td>Tendons</td><td>4.3 kg</td><td>EtherCAT, 1 kHz</td></tr>
+        <tr><td>Allegro Hand V4</td><td>16</td><td>DC motors, 369:1 gears</td><td>1.08 kg</td><td>CAN, 333 Hz</td></tr>
+        <tr><td>LEAP Hand</td><td>&mdash;</td><td>Motors in the fingers</td><td>595 g</td><td>USB, &mdash;</td></tr>
+        <tr><td>Tesollo DG-5F-M</td><td>20</td><td>Brushless motors</td><td>1.76 kg</td><td>Ethernet or Modbus, 250 Hz</td></tr>
+        <tr><td>Tesollo DG-5F-S</td><td>20</td><td>DC motors</td><td>880 g</td><td>Ethernet or Modbus TCP, 500 Hz</td></tr>
+      </tbody>
+    </table></div>
+    <p>Do not rank them by weight. The makers do not all say whether the figure includes the
+      forearm, controller, adapter or cables. Ask for the weight of everything that must be
+      mounted on your arm.</p>
 
-    <h2>3. Weight: subtract it from your arm</h2>
-    <p>The arm carries the hand, the adapter, the cables and the object. An arm rated for 3 kg
-      with an 880 g hand has about 2.1 kg left, less the adapter. The hand also moves the load
-      further from the wrist, which lowers the limit again.</p>
-    <p>Some hands look light because their motors or controllers sit somewhere else. Ask for the
-      weight of everything that has to be mounted.</p>
+    <h2>3. Fingertip force depends on the pose</h2>
+    <p>A joint makes torque, not force. The force at the fingertip is the torque divided by the
+      distance from the joint to the contact:</p>
+    <p class="eq">force = joint torque &divide; distance</p>
+    <p>A joint that gives 0.5 N&middot;m pushes with 5 N at the end of a straight 100 mm finger, but
+      with 10 N when the finger curls and the contact is 50 mm away. Same motor, twice the force.
+      So &ldquo;fingertip force: 20 N&rdquo; tells you little without the pose, and without
+      knowing whether the motor can hold it for an hour or for one second.</p>
 
-    <h2>4. Sensing: buy what your software will use</h2>
-    <ul class="doc-list">
-      <li><b>Joint position and motor current</b> are enough for many pick-and-place jobs.</li>
-      <li><b>Force sensors</b> in the fingertips help with insertion, delicate parts and
-        steady contact.</li>
-      <li><b>Tactile sensors</b> show where the contact is. They suit research and learning,
-        and they add data you have to handle.</li>
-    </ul>
+    <h2>4. How hard must you pinch?</h2>
+    <p>Two fingertips hold a part only by friction. Each one must press with at least:</p>
+    <p class="eq">force = safety factor &times; mass &times; (9.81 + upward acceleration) &divide; (2 &times; friction)</p>
+    <p>For a 1 kg part and a safety factor of 2:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Friction</th><th>Typical feel</th><th>Held still</th><th>Lifted at 5 m/s&sup2;</th></tr></thead>
+      <tbody>
+        <tr><td>0.2</td><td>oily or polished metal</td><td>49 N</td><td>74 N</td></tr>
+        <tr><td>0.4</td><td>dry plastic</td><td>25 N</td><td>37 N</td></tr>
+        <tr><td>0.6</td><td>rubber pad on a dry part</td><td>16 N</td><td>25 N</td></tr>
+        <tr><td>0.8</td><td>soft rubber on a clean part</td><td>12 N</td><td>19 N</td></tr>
+      </tbody>
+    </table></div>
+    <p>Friction matters as much as strength: moving from 0.2 to 0.8 cuts the force to a quarter. A
+      better fingertip pad is often cheaper than a stronger hand. The friction values are examples, so
+      measure your own part: tilt a surface until the part slides, and the tangent of that angle
+      is the friction.</p>
+    <p>This is also why a full grasp is rated so much higher than a pinch. When fingers wrap
+      under the part, shape carries the load and friction only helps. Always ask which grasp a
+      payload figure describes, and plan with the rated value, not the maximum.</p>
 
-    <h2>5. Software and connection: check before the hardware</h2>
-    <ul class="doc-list">
-      <li>Is there a ROS 2 package for your version, and a simulation model?</li>
-      <li>Is there a plugin for your robot arm, or will you write the link yourself?</li>
-      <li>Which connection does it use: Ethernet, serial or CAN? Does your robot have it at
-        the wrist?</li>
-      <li>What voltage and current does it need, and can the wrist supply it?</li>
-      <li>For teleoperation, which data gloves already work with it?</li>
-    </ul>
+    <h2>5. Weight at the wrist counts twice</h2>
+    <p>First, the hand uses up payload. An arm rated for 3 kg with an 880 g hand has about 2.1 kg
+      left, less the adapter. Second, the hand moves the load away from the wrist, and wrist joints
+      are the weakest in the arm. Take a 1 kg part held 150 mm from the flange, and a hand whose
+      center of mass is 80 mm out:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Hand</th><th>Torque the wrist must hold</th></tr></thead>
+      <tbody>
+        <tr><td>880 g</td><td>2.2 N&middot;m</td></tr>
+        <tr><td>1,763 g</td><td>2.9 N&middot;m</td></tr>
+      </tbody>
+    </table></div>
+    <p>Compare that with the wrist torque limit in your arm&rsquo;s manual, and leave room for
+      acceleration.</p>
 
-    <h2>6. Life and repair</h2>
-    <p>A cycle count means little without the load it was tested at. Ask what was tested, which
-      parts wear out, whether a finger can be replaced on its own, and who repairs it.</p>
+    <h2>6. &ldquo;1 kHz control&rdquo;: which loop?</h2>
+    <p>A hand has several clocks: the motor current loop, the joint loop, the rate at which your
+      program may send commands, and the rate at which sensor data comes back. A brochure usually
+      prints the fastest. For learning and contact work, the slowest one decides.</p>
+    <p>Delay turns into distance. A fingertip closing at 0.1 m/s keeps moving until the whole chain
+      reacts: sensor, network, computer and motor.</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Total delay</th><th>Extra travel after contact</th></tr></thead>
+      <tbody>
+        <tr><td>10 ms</td><td>1 mm</td></tr>
+        <tr><td>20 ms</td><td>2 mm</td></tr>
+        <tr><td>40 ms</td><td>4 mm</td></tr>
+        <tr><td>80 ms</td><td>8 mm</td></tr>
+      </tbody>
+    </table></div>
+    <p>Four millimeters is enough to crush a berry or push a part over. Close slowly near contact,
+      or shorten the chain.</p>
+
+    <h2>7. Sensors: more is not better</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Sensor</th><th>Tells you</th><th>Worth it for</th></tr></thead>
+      <tbody>
+        <tr><td>Joint encoder</td><td>Finger position</td><td>Every hand</td></tr>
+        <tr><td>Motor current</td><td>Rough torque, blurred by gear friction</td><td>Pick-and-place, detecting contact</td></tr>
+        <tr><td>3-axis fingertip force</td><td>How hard, and in which direction</td><td>Delicate parts, early signs of slip</td></tr>
+        <tr><td>6-axis force and torque</td><td>Force, plus twist about the contact</td><td>Insertion, turning, screwing</td></tr>
+        <tr><td>Tactile array</td><td>Where the contact is, and its shape</td><td>Learning, in-hand manipulation</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ask about drift, delay and what a replacement costs. Fingertips wear out first.</p>
+
+    <h2>8. How many trials prove a grasp?</h2>
+    <p>A video shows one success. If a hand succeeds every time in <i>n</i> trials, you can be about
+      95% sure only that its failure rate is below 3 &divide; <i>n</i>:</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Successes in a row</th><th>The true success rate could still be as low as</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>70%</td></tr>
+        <tr><td>30</td><td>90%</td></tr>
+        <tr><td>100</td><td>97%</td></tr>
+        <tr><td>300</td><td>99%</td></tr>
+      </tbody>
+    </table></div>
+    <p>The trials must vary the way your real parts do: position, angle, dirt and lighting. The
+      same caution applies to &ldquo;one million cycles&rdquo;. Ask at what load, over what range
+      of motion, and what had worn by the end.</p>
+
+    <h2>9. Tests you can ask for by name</h2>
+    <p>The US National Institute of Standards and Technology (NIST) has drafted test methods for
+      robot hands. A maker who can answer in these terms has measured the hand.</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Test</th><th>The question it answers</th></tr></thead>
+      <tbody>
+        <tr><td>Finger strength</td><td>How hard can one finger push in a stated pose?</td></tr>
+        <tr><td>Grasp strength</td><td>How hard does the whole hand squeeze a test cylinder?</td></tr>
+        <tr><td>Slip resistance</td><td>How hard can you pull before the object slides out?</td></tr>
+        <tr><td>Grasp cycle time</td><td>How fast can it close and open again?</td></tr>
+      </tbody>
+    </table></div>
 
     <h2>Before you ask for a quote</h2>
-    <p>Send these seven things and you will get a useful answer the first time:</p>
+    <p>These seven things get you a useful answer the first time, from any supplier:</p>
     <ul class="doc-list">
       <li>The task, in one or two sentences</li>
       <li>The object: size, weight and surface</li>
-      <li>Your robot arm or humanoid</li>
+      <li>Your robot arm or humanoid, and its wrist flange</li>
       <li>Left hand, right hand or both</li>
-      <li>Your software, such as ROS 2, Isaac or LeRobot</li>
-      <li>Any sensing or teleoperation you need</li>
+      <li>Power and data at the wrist: voltage, current, Ethernet, serial or CAN</li>
+      <li>Your software, such as ROS 2, Isaac or LeRobot, and any data gloves</li>
       <li>When you need it, and where it ships</li>
     </ul>
-    <p style="margin-top:24px"><a class="btn btn-accent" href="robots.html#hand">Find a hand in three questions</a>
+    <p style="margin-top:24px"><a class="btn btn-line" href="robots.html#hand">Compare the hands we carry</a>
       <a class="btn btn-line" href="contact.html">Ask an engineer</a></p>
 
-    <h2>Sources</h2>
-    <p>This guide is our own summary for buyers. It draws on Tesollo&rsquo;s article
-      <a href="https://tesollo.com/resources/how-should-robot-hands-be-evaluated">How should robot hands be evaluated?</a>
-      by Young-Jin Kim, which goes much deeper and cites test methods from NIST. We sell
-      Tesollo hands.</p>
+    <h2>Sources and further reading</h2>
+    <ul class="doc-list">
+      <li>Young-Jin Kim, CEO of Tesollo,
+        <a href="https://tesollo.com/resources/how-should-robot-hands-be-evaluated">How should robot hands be evaluated?</a>
+        2026. A much longer treatment, and the starting point for several sections here.</li>
+      <li>J. Falco, K. Van Wyk and E. Messina,
+        <a href="https://doi.org/10.6028/NIST.SP.1227-draft">Performance Metrics and Test Methods for Robotic Hands</a>,
+        NIST SP 1227 (draft), 2018.</li>
+      <li>Hand figures: <a href="https://www.shadowrobot.com/dexterous-hand-series/">Shadow Robot</a>,
+        <a href="https://www.allegrohand.com/sub/product/p.php?idx=1">Allegro Hand</a>,
+        <a href="https://arxiv.org/abs/2309.06440">LEAP Hand</a> (Shaw, Agarwal and Pathak, 2023) and
+        <a href="https://tesollo.com/resources/robotic-hand-product-comparison">Tesollo</a>, read
+        December 29, 2026.</li>
+    </ul>
+    <p class="muted">We sell Tesollo hands. We do not sell the other hands named here.</p>
   </div>
 </section>
 
