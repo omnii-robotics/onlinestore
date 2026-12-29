@@ -349,6 +349,65 @@
     }).join("");
   }
 
+  var HAND_FOR = {
+    human: ["DG-5F-S", "DG-5F-S 15", "DG-5F-M"],
+    shapes: ["DG-3F-M", "DG-4F"],
+    simple: ["DG-2F", "DG-3F-M"],
+    flat: ["DG-1F"]
+  };
+  function handFinder() {
+    function pick(name, label, opts) {
+      return '<label><span>' + esc(label) + '</span><select class="field" name="' + name + '">' +
+        opts.map(function (o) {
+          return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>";
+        }).join("") + "</select></label>";
+    }
+    return '<form class="hand-find" data-hand-find><h3>Find a hand in three questions</h3>' +
+      '<div class="hand-find-q">' +
+      pick("task", "What will it do?", [["", "Choose one"],
+        ["human", "Human-like manipulation, teleoperation"],
+        ["shapes", "Hold and assemble parts of many shapes"],
+        ["simple", "Pick simple parts"], ["flat", "Pick flat or fragile parts by suction"]]) +
+      pick("load", "How heavy is the object?", [["5", "Up to 5 kg"], ["7", "5 to 7 kg"],
+        ["10", "7 to 10 kg"], ["99", "More than 10 kg"]]) +
+      pick("on", "What will carry it?", [["light", "A humanoid or small arm"],
+        ["big", "A cobot or industrial arm"], ["bench", "A bench stand"]]) +
+      '</div><div data-hand-result aria-live="polite"></div></form>';
+  }
+  function wireHandFinder() {
+    var form = $("[data-hand-find]");
+    if (!form) return;
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    form.addEventListener("change", function () {
+      var out = $("[data-hand-result]"), load = Number(form.load.value);
+      if (!form.task.value) { out.innerHTML = ""; return; }
+      var suction = form.task.value === "flat";
+      var fit = HAND_FOR[form.task.value].map(function (m) {
+        return ROBOTS.filter(function (r) {
+          return r.kind === "hand" && modelOf(r) === m.split(" ")[0] &&
+            (/15 DoF/.test(r.name) === / 15/.test(m));
+        })[0];
+      }).filter(Boolean).map(function (r) {
+        return { r: r, rated: parseFloat(rowOf(r, "Full-grasp payload (rated / max)")),
+                 g: parseFloat(rowOf(r, "Weight")) };
+      }).filter(function (x) { return suction || x.rated >= load; });
+      if (form.on.value === "light") { fit.sort(function (a, b) { return a.g - b.g; }); }
+      else if (form.task.value === "human") { fit.sort(function (a, b) { return b.rated - a.rated; }); }
+      out.innerHTML = fit.slice(0, 2).map(function (x) {
+        return '<a class="hand-hit" href="product.html?id=' + esc(x.r.id) + '">' + shot(x.r) +
+          "<span><b>" + esc(x.r.name) + "</b><em>" +
+          esc((suction ? "Tesollo does not publish a payload, so tell us the part"
+                       : "Rated for " + x.rated + " kg in a full grasp") + ". Weighs " + x.g + " g" +
+            (form.on.value === "light" && x.g > 1000
+              ? ", so check that your arm can carry it." : ".")) +
+          "</em></span></a>";
+      }).join("") + '<p class="muted">' +
+        (fit.length ? (suction ? "" : "A fingertip pinch holds much less than a full grasp. ")
+                    : "None of these hands is rated for that weight. ") +
+        '<a href="contact.html">Check it with an engineer</a>.</p>';
+    });
+  }
+
   function howToBuy() {
     var steps = [
       ["Choose the hand", "Start from the task: how many fingers, how heavy the object, and how " +
@@ -369,13 +428,19 @@
     var k = KINDS.filter(function (x) { return x.id === "option"; })[0];
     var list = robotsOf("option");
     if (!k || !list.length) return "";
-    return '<div id="option" style="margin-top:44px"><h3>' + esc(k.name) + "</h3>" +
+    return '<details class="more" id="option"><summary>' + esc(k.name) + " (" + list.length +
+      ")</summary>" +
       '<p class="muted" style="margin:6px 0 18px">' + esc(k.when) + "</p>" +
-      '<div class="hit-grid robot-hits">' + list.map(robotCard).join("") + "</div></div>";
+      '<div class="hit-grid robot-hits">' + list.map(robotCard).join("") + "</div></details>";
   }
 
   function pageRobots() {
-    $("[data-robots]").innerHTML = KINDS.map(function (k) {
+    var small = window.matchMedia("(max-width: 640px)").matches;
+    $("[data-robots]").innerHTML = '<nav class="wrap jump" aria-label="On this page">' +
+      KINDS.filter(function (k) { return k.id !== "option" && robotsOf(k.id).length; })
+        .map(function (k) {
+          return '<a class="chip" href="#' + esc(k.id) + '">' + esc(k.name) + "</a>";
+        }).join("") + "</nav>" + KINDS.map(function (k) {
       var list = robotsOf(k.id);
       if (!list.length || k.id === "option") return "";
       var cols = list[0].key.map(function (x) { return x[0]; });
@@ -383,9 +448,11 @@
       return '<section class="section" id="' + esc(k.id) + '"><div class="wrap">' +
         '<div class="section-head"><h2>' + esc(k.name) + "</h2>" +
           '<p class="lede">' + esc(k.when) + "</p></div>" +
+        (k.id === "hand" ? handFinder() : "") +
         '<div class="hit-grid robot-hits">' + list.map(robotCard).join("") + "</div>" +
         (k.id === "solution" ? "" :
-        '<div class="compare-scroll" style="margin-top:28px"><table class="finder-table"><thead><tr>' +
+        '<details class="more"' + (small ? "" : " open") + "><summary>Compare the figures</summary>" +
+        '<div class="compare-scroll"><table class="finder-table"><thead><tr>' +
           "<th>Model</th>" + cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") +
           "<th>Price</th></tr></thead><tbody>" +
           list.map(function (r) {
@@ -401,12 +468,16 @@
               '<td class="quote">' + esc((vs.length > 1 && r.price !== null ? "From " : "") +
                 priceOf(r)) +
               "</td></tr>";
-          }).join("") + "</tbody></table></div>") +
+          }).join("") + "</tbody></table></div></details>") +
         (k.id === "hand" ? howToBuy() + handOptions() : "") +
         "</div></section>";
     }).join("");
     var target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target) { target.scrollIntoView({ behavior: "instant" }); }
+    if (target) {
+      if (target.tagName === "DETAILS") { target.open = true; }
+      target.scrollIntoView({ behavior: "instant" });
+    }
+    wireHandFinder();
   }
 
 
@@ -847,9 +918,9 @@
             ? '<p class="muted">We carry this line but have no published price for this ' +
               "variant yet. Tell us the quantity and we will come back with one.</p>"
             : "") +
-          (p.quoteShipping && p.price !== null
-            ? '<p class="muted">Shipping and import tariffs are not included. We quote ' +
-              "both with your order.</p>"
+          (p.price !== null && p.price !== undefined
+            ? '<p class="muted">Any import tariffs are not included; we confirm them on your quote. ' +
+              '<a href="shipping.html">Shipping rates</a>.</p>'
             : "") +
           handChoices(p) +
           '<p class="pdp2-buy">' +
@@ -1082,10 +1153,24 @@
               'autocomplete="email" required>' +
             '<label class="lbl" for="c-org">Company or lab</label>' +
             '<input class="field" id="c-org" name="organisation" autocomplete="organization">' +
+            '<label class="lbl" for="c-ship">Ship to (city and state, or country)</label>' +
+            '<input class="field" id="c-ship" name="ship_to">' +
+            '<label class="lbl" for="c-when">When you need it</label>' +
+            '<select class="field" id="c-when" name="timeline"><option value="">Not sure yet</option>' +
+              "<option>As soon as possible</option><option>Within 3 months</option>" +
+              "<option>Within 12 months</option><option>Planning a budget</option></select>" +
+            '<label class="lbl" for="c-help">Help you want from us</label>' +
+            '<select class="field" id="c-help" name="help"><option value="">Just the hardware</option>' +
+              "<option>Setup and first run</option><option>Integration with our software</option>" +
+              "<option>Teleoperation and data collection</option></select>" +
+            '<label class="tick"><input type="checkbox" name="tax_exempt" value="Yes"> ' +
+              "We are tax-exempt</label>" +
+            '<label class="tick"><input type="checkbox" name="purchase_order" value="Yes"> ' +
+              "We will pay by purchase order</label>" +
             '<label class="lbl" for="c-msg">Anything we should know</label>' +
             '<textarea class="field" id="c-msg" name="message" rows="4" ' +
-              'placeholder="When you need them, where they ship to, and what the ' +
-              'project is."></textarea>' +
+              'placeholder="What the project is, and the robot or software you ' +
+              'already have."></textarea>' +
             '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" ' +
               'style="position:absolute;left:-9999px" aria-hidden="true">' +
             '<p style="margin-top:18px">' +
