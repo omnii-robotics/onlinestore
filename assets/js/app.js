@@ -128,6 +128,19 @@
     };
   })();
 
+  function cartRows() {
+    var o = Cart.all();
+    return Object.keys(o).map(function (key) {
+      var k = key.split("~"), p = find(k[0]);
+      return p ? { key: key, p: p, qty: o[key],
+                   name: p.name + (k[1] ? ", " + k[1] + " hand" : "") } : null;
+    }).filter(Boolean);
+  }
+  function modelOf(p) { return (/\((DG-[^),]+)/.exec(p.name) || [])[1] || ""; }
+  function rowOf(p, name) {
+    return (p.rows.filter(function (r) { return r[0] === name; })[0] || [])[1] || "";
+  }
+
   function badge() {
     var el = document.querySelector("[data-cart-count]");
     if (!el) return;
@@ -190,6 +203,7 @@
             "</ul></li>" +
         "</ul></nav>" +
         '<div class="header-tools">' +
+          '<a class="hdr-link" href="services.html">Services</a>' +
           '<a class="hdr-link" href="contact.html">Ask an engineer</a>' +
           '<a class="cart-link" href="cart.html" aria-label="Your cart">Cart' +
             '<b data-cart-count hidden></b></a>' +
@@ -214,7 +228,9 @@
           '<li><a href="select.html">All actuators</a></li>' +
         "</ul></div>" +
         "<div><h4>Help</h4><ul>" +
-          '<li><a href="contact.html">Talk to an engineer</a></li>' +
+          '<li><a href="contact.html">Ask an engineer</a></li>' +
+          '<li><a href="services.html">Services</a></li>' +
+          '<li><a href="services.html#purchasing">Buying for a university</a></li>' +
           '<li><a href="cart.html">Request a quote</a></li>' +
           (S.checkoutEndpoint ? '<li><a href="track.html">Track an order</a></li>' : "") +
           '<li><a href="part-numbers.html">Reading actuator part numbers</a></li>' +
@@ -281,6 +297,8 @@
 
   function renderWhy() {
     var items = [
+      ["Help choosing",
+       "Tell us the task. We compare several makers, check that the parts work together, and say so when a cheaper one would do."],
       ["Technical support in the US",
        "Our engineers help you get the robot working on its SDK and ROS 2, then into teleoperation, data collection and model training."],
       ["Maintenance and repair",
@@ -290,7 +308,7 @@
     ];
     $("[data-why]").innerHTML = items.map(function (i) {
       return '<div class="why-item"><h3>' + esc(i[0]) + "</h3><p>" + esc(i[1]) + "</p></div>";
-    }).join("");
+    }).join("") + '<p class="why-more"><a href="services.html">See what our services include</a></p>';
   }
 
 
@@ -331,6 +349,22 @@
     }).join("");
   }
 
+  function howToBuy() {
+    var steps = [
+      ["Choose the hand", "Start from the task: how many fingers, how heavy the object, and how " +
+        "much weight your arm can carry at the wrist."],
+      ["Check the arm", "Tell us your robot arm or humanoid. We check mounting, weight, power and " +
+        "communication before you order."],
+      ["Choose the control", "ROS 2 or the SDK for research. Plugins for Universal Robots and " +
+        "Techman arms, or Modbus, for automation."],
+      ["Add teleoperation", "Collecting data? The DG-5F-M works with a MANUS data glove. For other " +
+        "hands, ask us what is supported."]
+    ];
+    return '<div class="how-buy"><h3>How to buy a robot hand</h3><ol class="step-grid">' +
+      steps.map(function (s) {
+        return "<li><b>" + esc(s[0]) + "</b><p>" + esc(s[1]) + "</p></li>";
+      }).join("") + '</ol><p><a class="btn btn-line" href="contact.html">Help me choose</a></p></div>';
+  }
   function handOptions() {
     var k = KINDS.filter(function (x) { return x.id === "option"; })[0];
     var list = robotsOf("option");
@@ -368,7 +402,7 @@
                 priceOf(r)) +
               "</td></tr>";
           }).join("") + "</tbody></table></div>") +
-        (k.id === "hand" ? handOptions() : "") +
+        (k.id === "hand" ? howToBuy() + handOptions() : "") +
         "</div></section>";
     }).join("");
     var target = location.hash && document.getElementById(location.hash.slice(1));
@@ -643,6 +677,63 @@
   }
 
 
+  function handChoices(p) {
+    if (p.kind !== "hand") return "";
+    var model = modelOf(p);
+    var fits = robotsOf("option").filter(function (o) {
+      var f = rowOf(o, "Fits");
+      return !/DG-/.test(f) || f.split(/, | and /).indexOf(model) > -1;
+    });
+    return (/^DG-5F/.test(model)
+        ? '<fieldset class="choice"><legend>Which hand</legend>' +
+            ["right", "left", "both"].map(function (s, i) {
+              return '<label><input type="radio" name="side" value="' + s + '"' +
+                (i ? "" : " checked") + "> " +
+                { right: "Right", left: "Left", both: "One of each" }[s] + "</label>";
+            }).join("") + "</fieldset>"
+        : "") +
+      (fits.length
+        ? '<fieldset class="choice"><legend>Add to the quote (optional)</legend>' +
+            fits.map(function (o) {
+              return '<label><input type="checkbox" value="' + esc(o.id) + '" data-opt> ' +
+                esc(o.name.replace(/^Tesollo /, "").replace(/^./, function (c) {
+                  return c.toUpperCase(); })) + "</label>";
+            }).join("") + "</fieldset>"
+        : "");
+  }
+
+  function faq(p) {
+    if (!p.kind || p.kind === "option") return "";
+    var hand = p.kind === "hand";
+    var soft = rowOf(p, "Software"), plug = rowOf(p, "Robot-arm plugins");
+    var lead = rowOf(p, "Lead time"), war = rowOf(p, "Warranty");
+    var qa = [
+      hand && ["What comes in the box?",
+        "The hand or gripper, a 3 m gripper cable, a 3 m Ethernet cable, a USB drive with the SDK " +
+        "and manuals, and an adapter frame. Tesollo does not list a power supply, so ask us if you need one."],
+      hand && ["Will it fit my robot arm?",
+        "The adapter frame follows ISO 9409-1-50-4-M6, a flange many robot arms use. Tell us your arm " +
+        "and we check the mounting, weight, power and communication before you order."],
+      soft && ["What software does it work with?",
+        soft + "." + (plug ? " Robot-arm plugins: " + plug + "." : "")],
+      ["How long does it take?",
+        lead ? lead.replace(/, confirmed on the quote$/, "") + ". We confirm it on your quote."
+             : "It depends on the maker’s stock. We give the lead time on your quote."],
+      ["What if it breaks?",
+        "Write to us, not the factory. We find the fault with you, then repair it or arrange a " +
+        "replacement with the maker. " + (war ? "Maker’s warranty: " + war + "." :
+        "We put the maker’s warranty term on your quote.")],
+      ["Can my university or company buy with a purchase order?",
+        "Yes. We quote in US dollars and accept purchase orders.", "services.html#purchasing",
+        "How purchasing works"]
+    ].filter(Boolean);
+    return '<section class="section"><h2 class="pdp2-h2">Common questions</h2>' +
+      qa.map(function (x) {
+        return '<details class="faq"><summary>' + esc(x[0]) + "</summary><p>" + esc(x[1]) +
+          (x[2] ? ' <a href="' + x[2] + '">' + esc(x[3]) + "</a>." : "") + "</p></details>";
+      }).join("") + "</section>";
+  }
+
   function pageProduct() {
     var id = new URLSearchParams(location.search).get("id");
     var p = find(id);
@@ -760,6 +851,7 @@
             ? '<p class="muted">Shipping and import tariffs are not included. We quote ' +
               "both with your order.</p>"
             : "") +
+          handChoices(p) +
           '<p class="pdp2-buy">' +
             '<label class="qty-field"><span>Qty</span>' +
               '<input type="number" min="1" max="999" value="1" data-qty ' +
@@ -801,7 +893,8 @@
             return '<div class="decode-seg"><b>' + esc(d[0]) + "</b>" +
               "<span>" + esc(d[1]) + "</span></div>";
           }).join('<i class="decode-dash">–</i>') + "</div></section>"
-        : "");
+        : "") +
+      faq(p);
 
     var at = 0;
     function show(i) {
@@ -844,10 +937,18 @@
 
     $("[data-add]").addEventListener("click", function () {
       var n = Math.max(1, Math.min(999, parseInt($("[data-qty]").value, 10) || 1));
-      Cart.add(p.id, n);
+      var side = (document.querySelector("[name=side]:checked") || {}).value;
+      var opts = Array.prototype.slice.call(document.querySelectorAll("[data-opt]:checked"));
+      (side === "both" ? ["right", "left"] : [side]).forEach(function (s) {
+        Cart.add(p.id + (s ? "~" + s : ""), n);
+      });
+      opts.forEach(function (o) { Cart.add(o.value, 1); o.checked = false; });
       var said = $("[data-added]");
       said.hidden = false;
-      said.innerHTML = esc(n + " × " + p.name + " added. ") +
+      said.innerHTML = esc(n + " × " + p.name +
+        (side === "both" ? ", right and left," : side ? ", " + side + " hand," : "") +
+        (opts.length ? " and " + opts.length + (opts.length > 1 ? " options" : " option") : "") +
+        " added. ") +
         '<a href="cart.html">Go to your cart</a>.';
     });
   }
@@ -856,20 +957,14 @@
   function pageCart() {
     var host = $("[data-cart]");
 
-    function rows() {
-      var o = Cart.all();
-      return Object.keys(o).map(function (id) {
-        var p = find(id);
-        return p ? { p: p, qty: o[id] } : null;
-      }).filter(Boolean);
-    }
+    var rows = cartRows;
 
     function listText(list, links) {
       return "Robots and parts from " + S.brand + ", " +
         new Date().toLocaleDateString("en-US",
           { year: "numeric", month: "long", day: "numeric" }) + "\n\n" +
         list.map(function (r) {
-          return r.qty + " x " + r.p.name + " (" + who(r.p) + "): " + priceOf(r.p) +
+          return r.qty + " x " + r.name + " (" + who(r.p) + "): " + priceOf(r.p) +
             (r.qty > 1 && r.p.price ? " each" : "") +
             (links ? "\n" + new URL("product.html?id=" + encodeURIComponent(r.p.id),
               location.href).href : "");
@@ -926,16 +1021,16 @@
         '<div class="cart-grid"><div class="cart-lines">' +
           list.map(function (r) {
             var many = r.p.price !== null && r.p.price !== undefined && !r.p.priceFrom && r.qty > 1;
-            return '<div class="cart-line" data-line="' + esc(r.p.id) + '">' +
+            return '<div class="cart-line" data-line="' + esc(r.key) + '">' +
               '<div class="cart-art">' + shot(r.p) + "</div>" +
               '<div class="cart-id">' +
-                '<a href="product.html?id=' + esc(r.p.id) + '">' + esc(r.p.name) + "</a>" +
+                '<a href="product.html?id=' + esc(r.p.id) + '">' + esc(r.name) + "</a>" +
                 "<em>" + esc(who(r.p)) + " · " + esc(what(r.p)) + "</em>" +
                 '<button class="link-btn" type="button" data-drop>Remove</button>' +
               "</div>" +
               '<label class="qty-field"><span>Qty</span>' +
                 '<input type="number" min="0" max="999" value="' + r.qty +
-                  '" data-line-qty aria-label="Quantity of ' + esc(r.p.name) + '"></label>' +
+                  '" data-line-qty aria-label="Quantity of ' + esc(r.name) + '"></label>' +
               '<div class="cart-money">' + esc(priceOf(r.p)) +
                 (many ? "<em>" + esc(money(r.p.price * r.qty)) + " for " + r.qty + "</em>" : "") +
               "</div>" +
@@ -1024,7 +1119,7 @@
       var list = rows();
       var body = new FormData(form);
       body.append("parts", list.map(function (r) {
-        return r.qty + " × " + r.p.name + " (" + who(r.p) +
+        return r.qty + " × " + r.name + " (" + who(r.p) +
           ", " + r.p.id + ", " + priceOf(r.p) + ")";
       }).join("\n"));
       body.append("site", S.domain);
@@ -1068,7 +1163,7 @@
   }
   function cartLines() {
     var o = Cart.all();
-    return Object.keys(o).map(function (id) { return { id: id, qty: o[id] }; });
+    return Object.keys(o).map(function (id) { return { id: id.split("~")[0], qty: o[id] }; });
   }
   function payFailed(err) {
     var note = $("[data-pay-note]");
