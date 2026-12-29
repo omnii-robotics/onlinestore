@@ -252,13 +252,16 @@
         "</span></div></footer>";
   }
 
+  var HOME_MAKERS = ["myactuator", "edynam"];
   function renderActuators() {
     $("[data-actuators]").innerHTML = BROWSE.map(function (t) {
       var pick = selects(t), named = [];
       Object.keys(HEROES).forEach(function (k) {
         if (k.split(":")[1] === t.id) { named.push(HEROES[k]); }
       });
-      var list = PRODUCTS.filter(function (p) { return pick(p) && p.img; });
+      var list = PRODUCTS.filter(function (p) {
+        return pick(p) && p.img && HOME_MAKERS.indexOf(p.supplier) >= 0;
+      });
       var ex = list.filter(function (p) { return named.indexOf(p.id) >= 0; })[0] ||
         list.sort(function (a, b) { return (b.price || 0) - (a.price || 0); })[0];
       return '<a class="act-tile" href="select.html?t=' + esc(t.id) + '">' +

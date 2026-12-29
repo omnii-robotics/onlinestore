@@ -48,6 +48,7 @@ window.HEROES = {
   "steadywin:qdd":     "sw-gim8115-9",   /* GIM10015-9 is shot lying on its side */
   "steadywin:directdrive": "sw-ot10025",
   "myactuator:qdd":    "ma-rmd-x2-7",
+  "myactuator:directdrive": "ma-rmd-l-9025",
   "cubemars:qdd":      "cm-ak80-64-kv80"
 };
 
