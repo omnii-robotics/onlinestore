@@ -335,7 +335,7 @@
 
   var KIND_SHOT = { humanoid: "booster-t2-education", arm: "openarm-2-0-bimanual",
                     hand: "tesollo-dg-5f-s", solution: "fairino-palletizing-fr20-fixed" };
-  var KIND_ORDER = ["humanoid", "hand", "arm"];
+  var KIND_ORDER = ["humanoid", "hand", "arm", "solution"];
   function renderRobotKinds() {
     var host = $("[data-robot-kinds]");
     if (!host) return;

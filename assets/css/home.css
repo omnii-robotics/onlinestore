@@ -314,7 +314,8 @@
 }
 
 .kinds { padding: 56px 0 24px; }
-.kind-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.kind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 1000px) { .kind-grid { grid-template-columns: repeat(2, 1fr); } }
 .kind-tile { color: var(--ink); text-decoration: none; display: block; }
 .kind-tile:hover { text-decoration: none; }
 .kind-plate {
@@ -444,9 +445,3 @@
 .tbl .doc-table { margin: 0; }
 .tbl th, .tbl td { padding-right: 18px; }
 .doc .eq { background: #f7f8f9; border-radius: var(--radius-sm); padding: 12px 16px; color: var(--ink); }
-@media (max-width: 640px) {
-  .kind-grid { gap: 10px; }
-  .kind-plate { padding: 8px; }
-  .kind-tile h3 { font-size: 15px; }
-  .kind-tile p { font-size: 12px; }
-}
