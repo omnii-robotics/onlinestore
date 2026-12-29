@@ -293,12 +293,13 @@
 }
 .slide-dots button.on { background: var(--ink); }
 
-.art-lineup { right: auto; left: 50%; transform: translateX(-50%); max-width: 100%; aspect-ratio: 1.3; }
+.art-lineup { --h: calc(min(62vh, 560px) - 52px); top: auto; right: auto; left: 50%;
+  transform: translateX(-50%); width: min(100%, calc(var(--h) * 1.59)); aspect-ratio: 1.59; }
 .art-lineup img { position: absolute; bottom: 0; width: auto; max-width: none; }
-.s-t2   { height: 100%; left: 30%; z-index: 1; }
-.s-k1   { height: 68%;  left: 52%; z-index: 2; }
-.s-nero { height: 50%;  left: 0;   z-index: 3; }
-.art-lineup .s-hand { height: 56%; right: 0; z-index: 3; mix-blend-mode: normal; }
+.s-nero { height: 40%;  left: -1.6%; } /* its picture has a clear margin */
+.s-t2   { height: 100%; left: 32.5%; }
+.s-k1   { height: 68%;  left: 56%; }
+.s-hand { height: 56%;  right: 0; }
 .art-row { display: flex; align-items: flex-end; justify-content: center; gap: 4%; }
 .art-row img { width: auto; max-width: 34%; object-fit: contain; object-position: 50% 100%; }
 .art-row img.by-width { height: auto; max-width: none; max-height: 100%; }
@@ -306,6 +307,7 @@
   .stage-inner { grid-template-columns: 1fr; padding-top: 36px; }
   .stage-copy { padding-bottom: 8px; }
   .slides { height: 440px; }
+  .art-lineup { --h: 336px; }
   .slide-art { bottom: 104px; }
   .slide figcaption { bottom: 56px; max-width: none; right: 0; }
   .slide-ctrl { bottom: 4px; left: 0; right: 0; justify-content: center; }
@@ -429,3 +431,12 @@
   .how-buy .step-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
   .how-buy .step-grid p { font-size: 13.5px; }
 }
+@media (max-width: 480px) { .slides { height: 370px; } }
+.insight { display: flex; gap: 22px; align-items: center; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 18px; margin-top: 26px; color: var(--ink-2); }
+.insight:hover { border-color: var(--ink-4); text-decoration: none; }
+.insight img { width: 120px; height: 120px; object-fit: contain; flex: none; }
+.insight em { display: block; font-style: normal; font-size: 13px; color: var(--ink-3); }
+.insight b { display: block; font-size: 19px; color: var(--ink); margin: 4px 0 6px; }
+@media (max-width: 480px) { .insight img { width: 72px; height: 72px; } }
+@media (min-width: 901px) and (max-width: 960px) { .hdr-bar .brand > span { display: none; } }

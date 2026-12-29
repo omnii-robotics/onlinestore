@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to choose a robot hand — Omnii Robotics</title>
+<meta name="description" content="How to choose a dexterous robot hand: fingers and degrees of freedom, payload, weight at the wrist, sensing, software and the questions to ask before you order.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/guide-robot-hands.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="How to choose a robot hand — Omnii Robotics">
+<meta property="og:description" content="How to choose a dexterous robot hand: fingers and degrees of freedom, payload, weight at the wrist, sensing, software and the questions to ask before you order.">
+<meta property="og:url" content="https://omniirobotics.com/guide-robot-hands.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span><a href="insights.html">Insights</a><span>/</span>How to choose a robot hand</div>
+
+    <h1>How to choose a robot hand</h1>
+    <p class="muted">Omnii Robotics &middot; December 29, 2026</p>
+    <p class="lede">Start from the job, not the data sheet. The best hand is the one that does
+      your task reliably, on the arm you have, for a cost you can defend.</p>
+
+    <h2>The short answer</h2>
+    <table class="doc-table">
+      <thead><tr><th>If the job is</th><th>Start with</th></tr></thead>
+      <tbody>
+        <tr><td>Teleoperation, learning from people, turning an object in the hand</td><td>Five fingers</td></tr>
+        <tr><td>Holding and assembling parts of many shapes</td><td>Three or four fingers</td></tr>
+        <tr><td>Picking similar parts again and again</td><td>Two fingers</td></tr>
+        <tr><td>Flat, smooth or fragile parts</td><td>Suction</td></tr>
+      </tbody>
+    </table>
+    <p>Every extra finger adds cost, weight and control work. If a simpler gripper does the job,
+      buy the simpler gripper.</p>
+
+    <h2>1. Degrees of freedom: ask how many are driven</h2>
+    <p>Two hands can both say &ldquo;20 degrees of freedom&rdquo; and behave very differently. In
+      one, a motor drives each joint. In the other, some joints only follow their neighbors. Ask
+      how many joints you can command one by one.</p>
+    <p>Then look at the thumb. If it cannot meet the other fingertips face to face, small parts
+      and tools will be hard to hold, whatever the joint count.</p>
+
+    <h2>2. Payload: ask which grasp, and rated or maximum</h2>
+    <ul class="doc-list">
+      <li><b>Pinch or full grasp.</b> Fingers wrapped around an object hold far more than two
+        fingertips can.</li>
+      <li><b>Rated or maximum.</b> Plan with the rated figure. The maximum is a limit, not a
+        working load.</li>
+      <li><b>Your object.</b> Oily, smooth or off-balance parts slip sooner, and so do parts on
+        a fast-moving arm.</li>
+    </ul>
+    <p><b>A quick check.</b> For a two-finger pinch, the force each fingertip needs is about
+      mass &times; 9.8 &times; safety factor &divide; (2 &times; friction). A 1 kg part, a safety
+      factor of 2 and a friction of 0.5 need about 20 N per fingertip, before the arm speeds up.</p>
+
+    <h2>3. Weight: subtract it from your arm</h2>
+    <p>The arm carries the hand, the adapter, the cables and the object. An arm rated for 3 kg
+      with an 880 g hand has about 2.1 kg left, less the adapter. The hand also moves the load
+      further from the wrist, which lowers the limit again.</p>
+    <p>Some hands look light because their motors or controllers sit somewhere else. Ask for the
+      weight of everything that has to be mounted.</p>
+
+    <h2>4. Sensing: buy what your software will use</h2>
+    <ul class="doc-list">
+      <li><b>Joint position and motor current</b> are enough for many pick-and-place jobs.</li>
+      <li><b>Force sensors</b> in the fingertips help with insertion, delicate parts and
+        steady contact.</li>
+      <li><b>Tactile sensors</b> show where the contact is. They suit research and learning,
+        and they add data you have to handle.</li>
+    </ul>
+
+    <h2>5. Software and connection: check before the hardware</h2>
+    <ul class="doc-list">
+      <li>Is there a ROS 2 package for your version, and a simulation model?</li>
+      <li>Is there a plugin for your robot arm, or will you write the link yourself?</li>
+      <li>Which connection does it use: Ethernet, serial or CAN? Does your robot have it at
+        the wrist?</li>
+      <li>What voltage and current does it need, and can the wrist supply it?</li>
+      <li>For teleoperation, which data gloves already work with it?</li>
+    </ul>
+
+    <h2>6. Life and repair</h2>
+    <p>A cycle count means little without the load it was tested at. Ask what was tested, which
+      parts wear out, whether a finger can be replaced on its own, and who repairs it.</p>
+
+    <h2>Before you ask for a quote</h2>
+    <p>Send these seven things and you will get a useful answer the first time:</p>
+    <ul class="doc-list">
+      <li>The task, in one or two sentences</li>
+      <li>The object: size, weight and surface</li>
+      <li>Your robot arm or humanoid</li>
+      <li>Left hand, right hand or both</li>
+      <li>Your software, such as ROS 2, Isaac or LeRobot</li>
+      <li>Any sensing or teleoperation you need</li>
+      <li>When you need it, and where it ships</li>
+    </ul>
+    <p style="margin-top:24px"><a class="btn btn-accent" href="robots.html#hand">Find a hand in three questions</a>
+      <a class="btn btn-line" href="contact.html">Ask an engineer</a></p>
+
+    <h2>Sources</h2>
+    <p>This guide is our own summary for buyers. It draws on Tesollo&rsquo;s article
+      <a href="https://tesollo.com/resources/how-should-robot-hands-be-evaluated">How should robot hands be evaluated?</a>
+      by Young-Jin Kim, which goes much deeper and cites test methods from NIST. We sell
+      Tesollo hands.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

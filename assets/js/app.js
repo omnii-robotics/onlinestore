@@ -191,6 +191,7 @@
             return '<li><a class="nav-link" href="robots.html#' + k + '">' +
               { humanoid: "Humanoids", arm: "Robot arms", hand: "Dexterous hands", solution: "Solutions" }[k] + "</a></li>";
           }).join("") +
+          '<li><a class="nav-link" href="insights.html">Insights</a></li>' +
           '<li class="has-menu nav-quiet"><a class="nav-link" href="select.html">Actuators' +
             '<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" ' +
             'fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>' +
@@ -230,6 +231,7 @@
         "<div><h4>Help</h4><ul>" +
           '<li><a href="contact.html">Ask an engineer</a></li>' +
           '<li><a href="services.html">Services</a></li>' +
+          '<li><a href="insights.html">Insights</a></li>' +
           '<li><a href="services.html#purchasing">Buying for a university</a></li>' +
           '<li><a href="cart.html">Request a quote</a></li>' +
           (S.checkoutEndpoint ? '<li><a href="track.html">Track an order</a></li>' : "") +
@@ -422,7 +424,7 @@
     return '<div class="how-buy"><h3>How to buy a robot hand</h3><ol class="step-grid">' +
       steps.map(function (s) {
         return "<li><b>" + esc(s[0]) + "</b><p>" + esc(s[1]) + "</p></li>";
-      }).join("") + '</ol><p><a class="btn btn-line" href="contact.html">Help me choose</a></p></div>';
+      }).join("") + '</ol><p><a class="btn btn-line" href="guide-robot-hands.html">Read the hand buying guide</a></p></div>';
   }
   function handOptions() {
     var k = KINDS.filter(function (x) { return x.id === "option"; })[0];
