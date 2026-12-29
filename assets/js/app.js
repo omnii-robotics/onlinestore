@@ -216,7 +216,7 @@
         "<div><h4>Help</h4><ul>" +
           '<li><a href="contact.html">Talk to an engineer</a></li>' +
           '<li><a href="cart.html">Request a quote</a></li>' +
-          '<li><a href="track.html">Track an order</a></li>' +
+          (S.checkoutEndpoint ? '<li><a href="track.html">Track an order</a></li>' : "") +
           '<li><a href="part-numbers.html">Reading actuator part numbers</a></li>' +
           (S.email ? '<li><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a></li>" : "") +
         "</ul></div>" +
@@ -372,7 +372,7 @@
         "</div></section>";
     }).join("");
     var target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target) { target.scrollIntoView(); }
+    if (target) { target.scrollIntoView({ behavior: "instant" }); }
   }
 
 
@@ -576,7 +576,7 @@
       '<div class="filter-row"><span class="filter-label">Model</span>' +
       '<input class="find" type="search" data-find autocomplete="off" spellcheck="false" ' +
       'placeholder="Search a model number, e.g. AK80-9" ' +
-      'aria-label="Search the catalogue by model number"></div>';
+      'aria-label="Search the catalog by model number"></div>';
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (b) {
       b.addEventListener("click", function () {
@@ -973,7 +973,7 @@
                   : extra
                     ? "Some prices here do not include shipping or import tariffs, so this cart goes " +
                       "out as a quote request. "
-                  : overMax
+                  : overMax && S.checkoutEndpoint
                     ? "Orders over " + esc(money(S.selfServeMax)) + " are quoted rather than paid online, " +
                       "with volume pricing and freight for the size of the shipment. "
                     : "") +
