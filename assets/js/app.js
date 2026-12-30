@@ -191,6 +191,7 @@
             return '<li><a class="nav-link" href="robots.html#' + k + '">' +
               { humanoid: "Humanoids", arm: "Robot arms", hand: "Dexterous hands", solution: "Solutions" }[k] + "</a></li>";
           }).join("") +
+          '<li><a class="nav-link" href="ai.html">AI</a></li>' +
           '<li><a class="nav-link" href="insights.html">Insights</a></li>' +
           '<li class="nav-start"><a class="nav-link" href="contact.html">Robot sourcing</a></li>' +
           '<li class="has-menu nav-quiet"><a class="nav-link" href="select.html">Actuators' +
@@ -233,6 +234,7 @@
           '<li><a href="contact.html">Robot sourcing</a></li>' +
           '<li><a href="compatibility.html">What works with what</a></li>' +
           '<li><a href="services.html">Services</a></li>' +
+          '<li><a href="ai.html">Robot AI</a></li>' +
           '<li><a href="insights.html">Insights</a></li>' +
           '<li><a href="services.html#purchasing">Buying for a university</a></li>' +
           '<li><a href="cart.html">Request a quote</a></li>' +
@@ -1321,7 +1323,7 @@
               "<option>Within 12 months</option><option>Planning a budget</option></select>" +
             '<label class="lbl" for="c-help">Help you want from us</label>' +
             '<select class="field" id="c-help" name="help"><option value="">Just the hardware</option>' +
-              "<option>Setup and first run</option><option>Integration with our software</option>" +
+              "<option>Setup and first run</option><option>Connecting it to our software</option>" +
               "<option>Teleoperation and data collection</option></select>" +
             '<label class="tick"><input type="checkbox" name="tax_exempt" value="Yes"> ' +
               "We are tax-exempt</label>" +

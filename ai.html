@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot learning and AI: algorithms that help robots see, decide and move | Omnii Robotics</title>
+<meta name="description" content="Omnii Robotics develops deep learning algorithms for robots, and helps you collect data, train a policy, test it and run it on the robot you choose.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/ai.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="Robot learning and AI: algorithms that help robots see, decide and move | Omnii Robotics">
+<meta property="og:description" content="Omnii Robotics develops deep learning algorithms for robots, and helps you collect data, train a policy, test it and run it on the robot you choose.">
+<meta property="og:url" content="https://omniirobotics.com/ai.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/ai/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"><nav><a href="index.html">Omnii Robotics</a> <a href="robots.html#humanoid">Humanoid robots</a> <a href="robots.html#hand">Dexterous hands</a> <a href="robots.html#arm">Robot arms</a> <a href="robots.html#solution">Solutions</a> <a href="select.html">Robotic actuators</a> <a href="ai.html">Robot AI</a> <a href="insights.html">Insights</a> <a href="contact.html">Robot sourcing</a> <a href="compatibility.html">What works with what</a> <a href="services.html">Services</a> <a href="about.html">About</a></nav></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span>AI</div>
+
+    <h1>The brain behind the robot</h1>
+    <p class="lede">The makers build the robots. We develop the algorithms: deep learning that helps a robot
+      see, decide and move.</p>
+    <img class="ai-pic" src="assets/img/ai/robot-brain.webp" width="1200" height="900" alt="A humanoid robot with a neural network drawn around its head">
+
+    <h2>What a robot has to learn</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Skill</th><th>The job</th><th>How it is usually learned</th></tr></thead>
+      <tbody>
+        <tr><td><b>See</b></td><td>Turn cameras, joint angles and touch into what matters for the task</td><td>Vision models, often trained first on large public image sets</td></tr>
+        <tr><td><b>Decide</b></td><td>Choose the next action from what it sees and what you asked for</td><td>Imitation learning from demonstrations; vision-language-action models</td></tr>
+        <tr><td><b>Move</b></td><td>Keep balance and turn that action into smooth joint motion</td><td>Reinforcement learning in simulation, then testing on the real robot</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>What we develop</h2>
+    <p>We work on the learning algorithms, not the hardware. That lets us work with the robots, hands and arms our
+      suppliers make. This is ongoing research, not a finished product. Ask us, and we will tell
+      you plainly what works today and what does not yet.</p>
+
+    <h2>What we can do for your project</h2>
+    <ul class="doc-list">
+      <li><b>Collect data.</b> Teleoperation with leader arms or data gloves. <a href="data-collection.html">See two setups</a>.</li>
+      <li><b>Simulate.</b> A model of your robot and task in MuJoCo or Isaac.</li>
+      <li><b>Train.</b> A policy for your task, starting from an open model where one fits.</li>
+      <li><b>Test.</b> Repeated trials with the successes and failures counted, not one good video.</li>
+      <li><b>Run it.</b> The model on the robot&rsquo;s own computer or one beside it, with limits on speed and force.</li>
+    </ul>
+
+    <h2>How a project runs</h2>
+    <ol class="step-grid">
+      <li><b>Pick one task</b><p>And agree on what counts as success.</p></li>
+      <li><b>Record it</b><p>A person does the task through the robot, or we build it in simulation.</p></li>
+      <li><b>Train and test</b><p>We find where it fails, add data there, and repeat.</p></li>
+      <li><b>Put it to work</b><p>On your robot, with your team, and with a way to stop it.</p></li>
+    </ol>
+    <p>A trained robot does best on tasks close to what it practiced. New objects or a new room usually need
+      more data. <a href="guide-robot-data.html">How many demonstrations does a robot need?</a></p>
+
+    <h2>What should your robot learn?</h2>
+    <p>Tell us the task, the objects and the robot you have or want.</p>
+    <p><a class="btn btn-accent" href="contact.html">Tell us the task</a>
+      <a class="btn btn-line" href="robots.html">See the robots</a></p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
