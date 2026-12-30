@@ -1,0 +1,76 @@
+# Omnii Robotics
+
+> US company that sells, sets up, maintains and repairs humanoid robots, dexterous robot hands, robot arms and robot actuators. Quotes in US dollars; purchase orders accepted.
+
+Specifications are the makers' own published figures. A figure a maker does not publish is left out.
+
+## Humanoid robots
+
+- [Booster K1 Geek](https://omniirobotics.com/product-booster-k1-geek.html): The Booster K1 Geek is a humanoid robot: height 95 cm, weight ≈19.5 kg, degrees of freedom 22, peak joint torque 60 N·m.
+- [Booster K1 Education](https://omniirobotics.com/product-booster-k1-education.html): The Booster K1 Education is a humanoid robot: height 95 cm, weight ≈19.5 kg, degrees of freedom 22, peak joint torque 60 N·m.
+- [Booster K1 Professional](https://omniirobotics.com/product-booster-k1-professional.html): The Booster K1 Professional is a humanoid robot: height 95 cm, weight ≈19.5 kg, degrees of freedom 22, peak joint torque 60 N·m.
+- [Booster T2 Education](https://omniirobotics.com/product-booster-t2-education.html): The Booster T2 Education is a humanoid robot: height 140 cm, weight ≈42 kg, degrees of freedom 31, peak joint torque 140 N·m.
+- [Booster T2 Professional](https://omniirobotics.com/product-booster-t2-professional.html): The Booster T2 Professional is a humanoid robot: height 140 cm, weight ≈42 kg, degrees of freedom 31, peak joint torque 140 N·m.
+- [HighTorque Mini Pi Base](https://omniirobotics.com/product-hightorque-mini-pi-base.html): The HighTorque Mini Pi Base is a humanoid robot: height 50 cm, weight ≈9 kg, degrees of freedom 12, peak joint torque 21 N·m.
+- [HighTorque Mini Pi Pro](https://omniirobotics.com/product-hightorque-mini-pi-pro.html): The HighTorque Mini Pi Pro is a humanoid robot: height 50 cm, weight ≈9 kg, degrees of freedom 12, peak joint torque 21 N·m.
+- [HighTorque Mini Pi Plus Base](https://omniirobotics.com/product-hightorque-mini-pi-plus-base.html): The HighTorque Mini Pi Plus Base is a humanoid robot: height 68 cm, weight ≈15.4 kg, degrees of freedom 22, peak joint torque 21 N·m.
+- [HighTorque Mini Pi Plus Pro](https://omniirobotics.com/product-hightorque-mini-pi-plus-pro.html): The HighTorque Mini Pi Plus Pro is a humanoid robot: height 68 cm, weight ≈15.6 kg, degrees of freedom 22, peak joint torque 21 N·m.
+- [HighTorque Mini Hi](https://omniirobotics.com/product-hightorque-mini-hi.html): The HighTorque Mini Hi is a humanoid robot: height 81 cm, weight ≈21.5 kg, degrees of freedom 23, peak joint torque 45 N·m.
+- [HighTorque Mini Hi Pro](https://omniirobotics.com/product-hightorque-mini-hi-pro.html): The HighTorque Mini Hi Pro is a humanoid robot: height 85 cm, weight ≈22 kg, degrees of freedom 25, peak joint torque 45 N·m.
+
+## Dexterous hands
+
+- [Tesollo five-finger hand, strong (DG-5F-M)](https://omniirobotics.com/product-tesollo-dg-5f-m.html): The Tesollo DG-5F-M is a five-finger robot hand with 20 degrees of freedom. It weighs 1763 g and holds up to 20 kg in a full grasp. Software support: SDK, ROS 2, MoveIt 2, Gazebo, Isaac Sim and Isaac Lab.
+- [Tesollo four-finger gripper (DG-4F)](https://omniirobotics.com/product-tesollo-dg-4f.html): The Tesollo DG-4F is a four-finger robot gripper with 18 degrees of freedom. It weighs 1494 g and holds up to 20 kg in a full grasp. Software support: SDK, ROS 2, Gazebo.
+- [Tesollo three-finger gripper (DG-3F-M)](https://omniirobotics.com/product-tesollo-dg-3f-m.html): The Tesollo DG-3F-M is a three-finger robot gripper with 12 degrees of freedom. It weighs 1114 g and holds up to 15 kg in a full grasp. Software support: C/C++ SDK, ROS 2, MoveIt 2, Gazebo.
+- [Tesollo five-finger hand, light (DG-5F-S, 20 DoF)](https://omniirobotics.com/product-tesollo-dg-5f-s.html): The Tesollo DG-5F-S is a five-finger robot hand with 20 degrees of freedom. It weighs 880 g and holds up to 12 kg in a full grasp. Software support: SDK, ROS 2.
+- [Tesollo five-finger hand, light (DG-5F-S, 15 DoF)](https://omniirobotics.com/product-tesollo-dg-5f-s-15-dof.html): The Tesollo DG-5F-S (15 DoF) is a five-finger robot hand with 15 degrees of freedom. It weighs 780 g and holds up to 9.6 kg in a full grasp.
+- [Tesollo two-finger gripper (DG-2F)](https://omniirobotics.com/product-tesollo-dg-2f.html): The Tesollo DG-2F is a two-finger robot gripper with 6 degrees of freedom. It weighs 770 g and holds up to 10 kg in a full grasp. Software support: SDK, ROS 2, MoveIt 2, Gazebo.
+- [Tesollo one-finger vacuum gripper (DG-1F)](https://omniirobotics.com/product-tesollo-dg-1f.html): The Tesollo DG-1F is a one-finger vacuum gripper with 3 degrees of freedom. It weighs 710 g. Software support: SDK, ROS 2.
+
+## Hand options
+
+- [Tesollo 6-axis fingertip sensor](https://omniirobotics.com/product-tesollo-6-axis-sensor.html): Shows how hard a finger presses and how the part twists against it. Fits Tesollo DG-5F-M, DG-4F, DG-3F-M and DG-2F.
+- [Tesollo 3-axis fingertip sensor](https://omniirobotics.com/product-tesollo-3-axis-sensor.html): Shows how hard, and in which direction, a finger presses. Fits Tesollo DG-5F-M, DG-4F, DG-3F-M and DG-2F.
+- [Tesollo tactile fingertip sensor](https://omniirobotics.com/product-tesollo-tactile-sensor.html): Shows where on the fingertip the contact is, as a pressure map. Fits Tesollo DG-5F-S, DG-5F-M, DG-4F, DG-3F-M and DG-2F.
+- [Tesollo suction fingertip](https://omniirobotics.com/product-tesollo-suction-fingertip.html): Picks smooth parts that are hard to pinch. Fits Tesollo DG-5F-M, DG-4F, DG-3F-M and DG-2F.
+- [Tesollo gripper mounting stand](https://omniirobotics.com/product-tesollo-mounting-stand.html): For testing and demos without a robot arm.
+
+## Robot arms
+
+- [OpenArm 2.0, bimanual](https://omniirobotics.com/product-openarm-2-0-bimanual.html): The OpenArm 2.0, bimanual is a two-arm robot: payload 4.1 kg, reach 606 mm, weight 5.5 kg.
+- [OpenArm 2.0, bimanual, with leader arms](https://omniirobotics.com/product-openarm-2-0-bimanual-leader.html): The OpenArm 2.0, bimanual, with leader arms is a two-arm robot: payload 4.1 kg, reach 606 mm, weight 5.5 kg.
+- [AgileX NERO](https://omniirobotics.com/product-agilex-nero.html): The AgileX NERO is a robot arm: payload 3 kg, reach 580 mm, repeatability ±0.1 mm, weight 4.8 kg.
+- [AgileX PiPER](https://omniirobotics.com/product-agilex-piper.html): The AgileX PiPER is a robot arm: payload 1.5 kg, reach 626 mm, repeatability ±0.1 mm, weight 4.2 kg.
+- [Fairino FR3](https://omniirobotics.com/product-fairino-fr3.html): The Fairino FR3 is a robot arm: payload 3 kg, reach 622 mm, repeatability ±0.02 mm, weight ≈15 kg.
+- [Fairino FR5](https://omniirobotics.com/product-fairino-fr5.html): The Fairino FR5 is a robot arm: payload 5 kg, reach 922 mm, repeatability ±0.02 mm, weight ≈22 kg.
+- [Fairino FR10](https://omniirobotics.com/product-fairino-fr10.html): The Fairino FR10 is a robot arm: payload 10 kg, reach 1400 mm, repeatability ±0.05 mm, weight ≈40 kg.
+- [Fairino FR16](https://omniirobotics.com/product-fairino-fr16.html): The Fairino FR16 is a robot arm: payload 16 kg, reach 1034 mm, repeatability ±0.03 mm, weight ≈40 kg.
+- [Fairino FR30](https://omniirobotics.com/product-fairino-fr30.html): The Fairino FR30 is a robot arm: payload 30 kg, reach 1403 mm, repeatability ±0.1 mm, weight ≈85 kg.
+
+## Solutions
+
+- [Fairino Palletizing Workstation, FR20 fixed column](https://omniirobotics.com/product-fairino-palletizing-fr20-fixed.html): Fairino Palletizing Workstation, FR20 fixed column: robot FR20, payload 20 kg, weight ≈330 kg, stack height 1800 mm.
+- [Fairino Palletizing Workstation, FR10 lifting column](https://omniirobotics.com/product-fairino-palletizing-fr10-lift.html): Fairino Palletizing Workstation, FR10 lifting column: robot FR10, payload 10 kg, weight ≈375 kg, lift range 1140–1640 mm.
+- [Fairino Palletizing Workstation, FR20 lifting column](https://omniirobotics.com/product-fairino-palletizing-fr20-lift.html): Fairino Palletizing Workstation, FR20 lifting column: robot FR20, payload 20 kg, weight ≈410 kg, lift range 1140–1640 mm.
+- [Fairino Food-Grade Protective Suit for FR10](https://omniirobotics.com/product-fairino-food-suit-fr10.html): Fairino Food-Grade Protective Suit for FR10: protection IP5X, fits FR10, stretch >190 %, fitting time ≤5 min.
+
+## Robot actuators
+
+- [Every actuator on one table](https://omniirobotics.com/select.html): 173 models from MyActuator, CubeMars, SigGear, Steadywin, Edynam
+
+## Guides and help
+
+- [Backdrivability, and how to measure it](https://omniirobotics.com/guide-backdrivability.html): Three things that push back, and two bench tests that need only a luggage scale and a stopwatch.
+- [Fitting a hand to a robot arm](https://omniirobotics.com/guide-hand-on-arm.html): Bolts, payload, voltage drop, network traffic and cables, with the sums worked out.
+- [How to read a humanoid spec sheet](https://omniirobotics.com/guide-humanoids.html): Compare strength across sizes, turn runtime into watts, and work out what a fall costs.
+- [How to choose a joint actuator](https://omniirobotics.com/guide-joint-actuators.html): Torque per kilogram for 139 robot actuators by type, plus heat, reflected inertia, torque sensing and speed, with worked examples.
+- [How many demonstrations does a robot need?](https://omniirobotics.com/guide-robot-data.html): What published experiments found, what it costs in hours, and how many tests to run before you believe a result.
+- [How to choose a robot hand](https://omniirobotics.com/guide-robot-hands.html): What robot hand data sheets hide: driven joints, fingertip force, friction, wrist load, delay and how many trials prove a grasp. With tables and worked examples.
+- [Which robot hands fit which arms? Compatibility table](https://omniirobotics.com/compatibility.html): Which robot hands fit which arms, humanoids, data gloves and software, and what is still to be confirmed.
+- [Collecting robot training data](https://omniirobotics.com/data-collection.html): Two setups for teleoperation and robot training data: leader arms with grippers, or data gloves with five-finger hands.
+- [How to read a part number](https://omniirobotics.com/part-numbers.html): What the digits mean in AK80-9, RMD-X8, GIM8108-9, and SG-8021 — decoded supplier by supplier, with what each maker publishes and what they do not.
+- [Robot setup, maintenance and repair in the US](https://omniirobotics.com/services.html): Help choosing, setting up, connecting, maintaining and repairing humanoids, dexterous hands and robot arms, from engineers in the US.
+- [Robot sourcing for labs and companies](https://omniirobotics.com/contact.html): Tell us about your robotics or AI project. Our engineers reply within one business day with the robots that fit it, and what it takes to get them running.
+- [Shipping and payment](https://omniirobotics.com/shipping.html): How Omnii Robotics ships and takes payment: US freight rates, quotes and invoices, and international orders.
+- [Returns and warranty](https://omniirobotics.com/returns.html): Omnii Robotics returns and warranty: maker warranties, how we handle a fault, and how to return an item.

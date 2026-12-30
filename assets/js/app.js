@@ -324,7 +324,7 @@
   }
   function robotCard(r) {
     var vs = variants(r);
-    return '<a class="hit" href="product.html?id=' + esc(r.id) + '">' +
+    return '<a class="hit" href="product-' + esc(r.id) + '.html">' +
       '<div class="hit-art">' + shot(r) + "</div>" +
       '<div class="hit-name">' + esc(r.family || (r.group ? r.name.replace(" " + r.label, "") : r.name)) + "</div>" +
       '<div class="hit-sup">' + esc(who(r)) + "</div>" +
@@ -401,7 +401,7 @@
       if (form.on.value === "light") { fit.sort(function (a, b) { return a.g - b.g; }); }
       else if (form.task.value === "human") { fit.sort(function (a, b) { return b.rated - a.rated; }); }
       out.innerHTML = fit.slice(0, 2).map(function (x) {
-        return '<a class="hand-hit" href="product.html?id=' + esc(x.r.id) + '">' + shot(x.r) +
+        return '<a class="hand-hit" href="product-' + esc(x.r.id) + '.html">' + shot(x.r) +
           "<span><b>" + esc(x.r.name) + "</b><em>" +
           esc((suction ? "Tesollo does not publish a payload, so tell us the part"
                        : "Rated for " + x.rated + " kg in a full grasp") + ". Weighs " + x.g + " g" +
@@ -475,7 +475,7 @@
           list.map(function (r) {
             var vs = variants(r);
             return '<tr><td class="model"><span class="row-shot">' + shot(r) + "</span>" +
-              '<a href="product.html?id=' + esc(r.id) + '">' +
+              '<a href="product-' + esc(r.id) + '.html">' +
                 esc(r.family || (r.group ? r.name.replace(" " + r.label, "") : r.name)) + "</a></td>" +
               cols.map(function (c) {
                 var x = r.key.filter(function (y) { return y[0] === c; })[0];
@@ -622,7 +622,7 @@
         }).join("") + "</tr></thead><tbody>" +
         rows.map(function (p) {
           return '<tr><td class="model"><span class="row-shot">' + shot(p) + "</span>" +
-            '<a href="product.html?id=' + esc(p.id) + '">' + esc(p.name) + "</a></td>" +
+            '<a href="product-' + esc(p.id) + '.html">' + esc(p.name) + "</a></td>" +
             COLS.slice(1).map(function (c) {
               var v = c[2](p);
               if (c[0] === "price") {
@@ -676,7 +676,7 @@
         $("[data-head]").textContent = "Search";
         $("[data-lede]").innerHTML = (bots.length
           ? "Robots: " + bots.map(function (r) {
-              return '<a href="product.html?id=' + esc(r.id) + '">' +
+              return '<a href="product-' + esc(r.id) + '.html">' +
                 esc(r.family || (r.group ? r.name.replace(" " + r.label, "") : r.name)) + "</a>";
             }).join(", ") + ". "
           : "") + (n
@@ -775,6 +775,23 @@
   function shortOption(o) {
     return o.name.replace(/^Tesollo /, "").replace(/^./, function (c) { return c.toUpperCase(); });
   }
+  var TIP = '<path class="b" d="M22 58V34c0-9 4-16 10-16s10 7 10 16v24z"/><path d="M22 44h20"/>';
+  var OPT_ICON = {
+    "tesollo-6-axis-sensor": TIP + '<path class="a" d="M32 14V3m-3 4 3-4 3 4M18 36H6m4-3-4 3 4 3M46 36h12m-4-3 4 3-4 3"/>' +
+      '<path class="a" d="M23 11c-3-5 21-5 18 0m0 0 1-4m-1 4-4-1M11 27c-6 3-6 15 0 18m0 0-4 0m4 0-1-4M53 27c6 3 6 15 0 18m0 0 4 0m-4 0 1-4"/>',
+    "tesollo-3-axis-sensor": TIP + '<path class="a" d="M32 14V3m-3 4 3-4 3 4M18 36H5m4-3-4 3 4 3M46 36h13m-4-3 4 3-4 3"/>',
+    "tesollo-tactile-sensor": '<rect class="b" x="17" y="6" width="30" height="52" rx="11"/>' +
+      [0, 1, 2, 3, 4].map(function (r) {
+        return [0, 1, 2].map(function (c) {
+          return '<rect class="' + ((r === 1 || r === 2) && c < 2 ? "f" : "g") + '" x="' + (22 + c * 7) +
+            '" y="' + (15 + r * 7) + '" width="5.5" height="5.5" rx="1"/>';
+        }).join("");
+      }).join(""),
+    "tesollo-suction-fingertip": '<circle class="b" cx="32" cy="16" r="12"/><path d="M20 34c2-6 22-6 24 0l-6 6H26z"/>' +
+      '<path d="M27 40v18M37 40v18"/><path class="a" d="M32 36v18m-3-4 3 4 3-4"/>',
+    "tesollo-mounting-stand": '<path class="b" d="M24 24h16v14H24z"/><path d="M26 24c-9-6-8-14-4-19M38 24c9-6 8-14 4-19M32 24V9"/>' +
+      '<path class="a" d="M32 38v16M16 58c0-5 32-5 32 0z"/>'
+  };
   function handChoices(p) {
     if (p.kind !== "hand") return "";
     var model = modelOf(p);
@@ -791,7 +808,7 @@
         ? '<fieldset class="choice picks"><legend>Add to the quote (optional)</legend>' +
             '<div class="pick-grid">' + fits.map(function (o) {
               return '<label class="pick"><input type="checkbox" value="' + esc(o.id) + '" data-opt>' +
-                '<img src="' + esc(o.img) + '" alt=""><span><b>' + esc(shortOption(o).replace("fingertip sensor", "sensor")) + "</b><em>" +
+                '<svg viewBox="0 0 64 64" aria-hidden="true">' + (OPT_ICON[o.id] || "") + "</svg><span><b>" + esc(shortOption(o).replace("fingertip sensor", "sensor")) + "</b><em>" +
                 esc((/^DG-5F-S/.test(model) && o.pickS) || o.pick || "") + "</em></span></label>";
             }).join("") + "</div>" +
             '<p class="muted">' + (model === "DG-1F" ? "" : "Standard fingertips come with it. ") +
@@ -813,7 +830,7 @@
           "<ul>" + facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
           '<div class="opt-act"><label><input type="checkbox" value="' + esc(o.id) +
             '" data-opt-twin> Add to the quote</label>' +
-          '<a href="product.html?id=' + esc(o.id) + '">Details</a></div></div>';
+          '<a href="product-' + esc(o.id) + '.html">Details</a></div></div>';
       }).join("") + "</div></section>";
   }
   function clip(o) {
@@ -834,40 +851,18 @@
   }
 
   function faq(p) {
-    if (!p.kind || p.kind === "option") return "";
-    var hand = p.kind === "hand";
-    var soft = rowOf(p, "Software"), plug = rowOf(p, "Robot-arm plugins");
-    var lead = rowOf(p, "Lead time"), war = rowOf(p, "Warranty");
-    var qa = [
-      hand && ["What comes in the box?",
-        "The hand or gripper, a 3 m gripper cable, a 3 m Ethernet cable, a USB drive with the SDK " +
-        "and manuals, and an adapter frame. Tesollo does not list a power supply, so ask us if you need one."],
-      hand && ["Will it fit my robot arm?",
-        "The adapter frame follows ISO 9409-1-50-4-M6, a flange many robot arms use. Tell us your arm " +
-        "and we check the mounting, weight, power and communication before you order."],
-      soft && ["What software does it work with?",
-        soft + "." + (plug ? " Robot-arm plugins: " + plug + "." : "")],
-      ["How long does it take?",
-        lead ? lead.replace(/, confirmed on the quote$/, "") + ". We confirm it on your quote."
-             : "It depends on the maker’s stock. We give the lead time on your quote."],
-      ["What if it breaks?",
-        "Write to us, not the factory. We find the fault with you, then repair it or arrange a " +
-        "replacement with the maker. " + (war ? "Maker’s warranty: " + war + "." :
-        "We put the maker’s warranty term on your quote.")],
-      ["Can my university or company buy with a purchase order?",
-        "Yes. We quote in US dollars and accept purchase orders.", "services.html#purchasing",
-        "How purchasing works"]
-    ].filter(Boolean);
+    if (!p.faq || !p.faq.length) return "";
     return '<section class="section"><h2 class="pdp2-h2">Common questions</h2>' +
-      qa.map(function (x) {
+      p.faq.map(function (x) {
         return '<details class="faq"><summary>' + esc(x[0]) + "</summary><p>" + esc(x[1]) +
           (x[2] ? ' <a href="' + x[2] + '">' + esc(x[3]) + "</a>." : "") + "</p></details>";
       }).join("") + "</section>";
   }
 
   function pageProduct() {
-    var id = new URLSearchParams(location.search).get("id");
-    var p = find(id);
+    var own = document.body.getAttribute("data-id");
+    var p = find(own || new URLSearchParams(location.search).get("id"));
+    if (p && !own) { location.replace("product-" + p.id + ".html" + location.hash); return; }
     var host = $("[data-pdp]");
     if (!p) {
       noindex();
@@ -876,14 +871,6 @@
         '<a class="btn btn-accent" href="robots.html">Browse robots</a></div>';
       return;
     }
-    document.title = p.name + " \u2014 " + S.brand;
-    canonical(ORIGIN + "/product.html?id=" + encodeURIComponent(p.id));
-    var desc = document.querySelector('meta[name="description"]');
-    if (desc) {
-      desc.setAttribute("content", p.name + " by " + who(p) + ": " +
-        (p.kind ? p.short + ", with " : "") + "specifications, price and US support.");
-    }
-
     var shots = (p.gallery && p.gallery.length) ? p.gallery : (p.img ? [p.img] : []);
     var t = type(p.type);
 
@@ -942,6 +929,7 @@
         '<div class="pdp2-body">' +
           '<div class="pdp2-sup">' + esc(who(p)) + "</div>" +
           "<h1>" + esc(p.name) + "</h1>" +
+          (p.intro ? '<p class="pdp2-intro">' + esc(p.intro) + "</p>" : "") +
           badges(p) +
           (function () {
             var vs = variants(p);
@@ -949,7 +937,7 @@
             return '<div class="variant-pick"><span>' + esc(p.axis || "Version") + "</span>" +
               vs.map(function (v) {
                 return '<a class="vpick' + (v.id === p.id ? " on" : "") +
-                  '" href="product.html?id=' + esc(v.id) + '">' + esc(v.label) +
+                  '" href="product-' + esc(v.id) + '.html">' + esc(v.label) +
                   "<b>" + esc(money(v.price)) + "</b></a>";
               }).join("") + "</div>";
           })() +
@@ -1107,6 +1095,35 @@
         document.querySelector(to + '[value="' + o.value + '"]').checked = o.checked;
       });
     }
+    var panel = document.createElement("div");
+    panel.className = "pick-panel";
+    function preview(input) {
+      var o = find(input.value), small = /^DG-5F-S/.test(modelOf(p));
+      if (!input.checked) {
+        if (panel.dataset.of === o.id) { panel.remove(); }
+        return;
+      }
+      var card = input.closest(".pick"), last = card;
+      panel.remove();
+      Array.prototype.forEach.call(document.querySelectorAll(".pick"), function (c) {
+        if (c.offsetTop === card.offsetTop) { last = c; }
+      });
+      panel.dataset.of = o.id;
+      panel.innerHTML = (o.clip && !small
+          ? '<video src="' + esc(o.clip) + '.mp4" poster="' + esc(o.clip) +
+            '.jpg" autoplay muted loop playsinline aria-label="' + esc(o.name) + ' in use"></video>'
+          : '<img src="' + esc(o.img) + '" alt="' + esc(o.name) + '">') +
+        "<div><b>" + esc(shortOption(o)) + "</b><p>" + esc(o.highlights[0]) + "</p><ul>" +
+        ((small && o.factsS) || o.facts || []).map(function (f) {
+          return "<li>" + esc(f) + "</li>";
+        }).join("") + "</ul></div>";
+      last.after(panel);
+      var v = $("video", panel);
+      if (v) { v.muted = true; }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (o) {
+      o.addEventListener("change", function () { preview(o); });
+    });
     [["[data-opt]", "[data-opt-twin]"], ["[data-opt-twin]", "[data-opt]"]].forEach(function (x) {
       Array.prototype.forEach.call(document.querySelectorAll(x[0]), function (o) {
         o.addEventListener("change", function () { syncOptions(x[0], x[1]); });
@@ -1122,6 +1139,7 @@
       });
       opts.forEach(function (o) { Cart.add(o.value, 1); o.checked = false; });
       syncOptions("[data-opt]", "[data-opt-twin]");
+      panel.remove();
       var said = $("[data-added]");
       said.hidden = false;
       said.innerHTML = esc(n + " × " + p.name +
@@ -1145,7 +1163,7 @@
         list.map(function (r) {
           return r.qty + " x " + r.name + " (" + who(r.p) + "): " + priceOf(r.p) +
             (r.qty > 1 && r.p.price ? " each" : "") +
-            (links ? "\n" + new URL("product.html?id=" + encodeURIComponent(r.p.id),
+            (links ? "\n" + new URL("product-" + r.p.id + ".html",
               location.href).href : "");
         }).join("\n\n") +
         "\n\nList prices on that date, not a quote. Shipping, import tariffs and tax may be extra.";
@@ -1203,7 +1221,7 @@
             return '<div class="cart-line" data-line="' + esc(r.key) + '">' +
               '<div class="cart-art">' + shot(r.p) + "</div>" +
               '<div class="cart-id">' +
-                '<a href="product.html?id=' + esc(r.p.id) + '">' + esc(r.name) + "</a>" +
+                '<a href="product-' + esc(r.p.id) + '.html">' + esc(r.name) + "</a>" +
                 "<em>" + esc(who(r.p)) + " · " + esc(what(r.p)) + "</em>" +
                 '<button class="link-btn" type="button" data-drop>Remove</button>' +
               "</div>" +
