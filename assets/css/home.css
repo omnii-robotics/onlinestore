@@ -471,3 +471,40 @@
 }
 @media (min-width: 901px) { .hdr-nav .nav > li:last-child .submenu { left: auto; right: 0; } }
 @media (max-width: 374px) { .hdr-link[href="contact.html"] { display: none; } .nav-start { display: list-item; } }
+
+.pdp2-media, .pdp2-body { min-width: 0; }
+.pdp2-thumb { flex: 0 1 74px; min-width: 0; height: auto; aspect-ratio: 1; }
+.shot-cap { margin: 12px 2px 0; font-size: 14px; color: var(--ink-2); }
+.vid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 960px; }
+.vid-grid.is-one { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+.vid-grid figure { margin: 0; }
+.vid-grid figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.vid {
+  display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0;
+  border-radius: var(--radius); overflow: hidden; background: #111; cursor: pointer;
+}
+.vid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid i {
+  position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px;
+  border-radius: 50%; background: rgba(0, 0, 0, .68);
+}
+.vid i::after {
+  content: ""; position: absolute; left: 24px; top: 19px;
+  border-left: 17px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+}
+.vid:hover i, .vid:focus-visible i { background: var(--accent); }
+.vid-note { font-size: 13px; margin-top: 14px; }
+.opt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+.opt-card > img {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #f2f3f4;
+  border-radius: var(--radius);
+}
+.opt-clip { max-width: 760px; }
+.opt-card h3 { font-size: 16px; margin: 14px 0 6px; }
+.opt-card p { margin: 0 0 8px; font-size: 14px; color: var(--ink-2); }
+.opt-card ul { margin: 0 0 8px; padding-left: 18px; font-size: 14px; }
+.opt-card a { font-size: 14px; }
+.size-draw { display: block; max-width: 860px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; background: #fff; }
+.size-draw img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .opt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .opt-grid, .vid-grid { grid-template-columns: minmax(0, 1fr); } }

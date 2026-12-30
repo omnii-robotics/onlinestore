@@ -765,13 +765,20 @@
   }
 
 
-  function handChoices(p) {
-    if (p.kind !== "hand") return "";
+  function fittingOptions(p) {
     var model = modelOf(p);
-    var fits = robotsOf("option").filter(function (o) {
+    return robotsOf("option").filter(function (o) {
       var f = rowOf(o, "Fits");
       return !/DG-/.test(f) || f.split(/, | and /).indexOf(model) > -1;
     });
+  }
+  function shortOption(o) {
+    return o.name.replace(/^Tesollo /, "").replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+  function handChoices(p) {
+    if (p.kind !== "hand") return "";
+    var model = modelOf(p);
+    var fits = fittingOptions(p);
     return (/^DG-5F/.test(model)
         ? '<fieldset class="choice"><legend>Which hand</legend>' +
             ["right", "left", "both"].map(function (s, i) {
@@ -784,10 +791,41 @@
         ? '<fieldset class="choice"><legend>Add to the quote (optional)</legend>' +
             fits.map(function (o) {
               return '<label><input type="checkbox" value="' + esc(o.id) + '" data-opt> ' +
-                esc(o.name.replace(/^Tesollo /, "").replace(/^./, function (c) {
-                  return c.toUpperCase(); })) + "</label>";
+                esc(shortOption(o)) + "</label>";
             }).join("") + "</fieldset>"
         : "");
+  }
+
+  function handOptions(p) {
+    if (p.kind !== "hand") return "";
+    var small = /^DG-5F-S/.test(modelOf(p));
+    var fits = fittingOptions(p);
+    if (!fits.length) return "";
+    return '<section class="section"><h2 class="pdp2-h2">Sensors and options</h2>' +
+      '<div class="opt-grid">' + fits.map(function (o) {
+        var facts = (small && o.factsS) || o.facts || [];
+        return '<div class="opt-card">' + (o.clip && !small ? clip(o) :
+            '<img src="' + esc(o.img) + '" alt="' + esc(o.name) + '" loading="lazy">') +
+          "<h3>" + esc(shortOption(o)) + "</h3><p>" + esc(o.highlights[0]) + "</p>" +
+          "<ul>" + facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+          '<a href="product.html?id=' + esc(o.id) + '">Details</a></div>';
+      }).join("") + "</div></section>";
+  }
+  function clip(o) {
+    return '<button class="vid" type="button" data-clip="' + esc(o.clip) + '" aria-label="Play clip: ' +
+      esc(o.name) + ' in use"><img src="' + esc(o.clip) + '.jpg" alt="" loading="lazy"><i></i></button>';
+  }
+
+  function videos(p) {
+    if (!p.videos) return "";
+    return '<section class="section"><h2 class="pdp2-h2">See it work</h2><div class="vid-grid' +
+      (p.videos.length === 1 ? " is-one" : "") + '">' +
+      p.videos.map(function (v) {
+        return '<figure><button class="vid" type="button" data-video="' + esc(v[0]) +
+          '" aria-label="Play video: ' + esc(v[1]) + '"><img src="assets/img/tesollo/video-' +
+          esc(v[0].toLowerCase()) + '.jpg" alt="" loading="lazy"><i></i></button>' +
+          "<figcaption>" + esc(v[1]) + "</figcaption></figure>";
+      }).join("") + '</div><p class="muted vid-note">Videos: ' + esc(who(p)) + ", on YouTube.</p></section>";
   }
 
   function faq(p) {
@@ -893,6 +931,7 @@
                   '<img src="' + esc(src) + '" alt=""></button>';
               }).join("") + "</div>"
             : "") +
+          (p.captions ? '<p class="shot-cap" data-cap>' + esc(p.captions[0]) + "</p>" : "") +
           (p.note ? '<p class="shot-note">' + esc(p.note) + "</p>" : "") +
         "</div>" +
         '<div class="pdp2-body">' +
@@ -960,6 +999,17 @@
             return "<li>" + esc(h) + "</li>";
           }).join("") + "</ul></section>"
         : "") +
+      (p.kind === "option" && p.clip
+        ? '<section class="section"><h2 class="pdp2-h2">See it work</h2><div class="opt-clip">' +
+          clip(p) + "</div></section>"
+        : "") +
+      videos(p) + handOptions(p) +
+      (p.drawing
+        ? '<section class="section"><h2 class="pdp2-h2">Size</h2><a class="size-draw" href="' +
+          esc(p.drawing) + '" target="_blank" rel="noopener"><img src="' + esc(p.drawing) +
+          '" alt="Dimension drawing of the ' + esc(modelOf(p)) + ', in millimetres" loading="lazy"></a>' +
+          '<p class="muted vid-note">Approximate, in millimetres. Select the drawing to enlarge it.</p></section>'
+        : "") +
       '<section class="section"><h2 class="pdp2-h2">Full specification</h2>' +
         '<table class="spec-table2"><tbody>' + rows.map(function (r) {
           if (r[1] === null || r[1] === undefined) return "";
@@ -989,7 +1039,8 @@
       if (!shots.length) return;
       at = (i + shots.length) % shots.length;
       var img = $("[data-main] img");
-      if (img) { img.src = shots[at]; img.alt = p.name; }
+      if (img) { img.src = shots[at]; img.alt = (p.captions || [])[at] || p.name; }
+      if (p.captions) { $("[data-cap]").textContent = p.captions[at] || ""; }
       Array.prototype.forEach.call(document.querySelectorAll(".pdp2-thumb"), function (o, k) {
         o.classList.toggle("on", k === at);
       });
@@ -1022,6 +1073,29 @@
         x0 = null;
       }, { passive: true });
     }
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (b) {
+      b.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.className = "vid";
+        f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-video") +
+          "?autoplay=1&rel=0";
+        f.title = b.getAttribute("aria-label").replace("Play video: ", "");
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        b.replaceWith(f);
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-clip]"), function (b) {
+      b.addEventListener("click", function () {
+        var v = document.createElement("video");
+        v.className = "vid";
+        v.src = b.getAttribute("data-clip") + ".mp4";
+        v.muted = v.loop = v.controls = v.playsInline = v.autoplay = true;
+        b.replaceWith(v);
+      });
+    });
 
     $("[data-add]").addEventListener("click", function () {
       var n = Math.max(1, Math.min(999, parseInt($("[data-qty]").value, 10) || 1));
