@@ -191,7 +191,6 @@
             return '<li><a class="nav-link" href="robots.html#' + k + '">' +
               { humanoid: "Humanoids", arm: "Robot arms", hand: "Dexterous hands", solution: "Solutions" }[k] + "</a></li>";
           }).join("") +
-          '<li><a class="nav-link" href="ai.html">AI</a></li>' +
           '<li><a class="nav-link" href="insights.html">Insights</a></li>' +
           '<li class="nav-start"><a class="nav-link" href="contact.html">Robot sourcing</a></li>' +
           '<li class="has-menu nav-quiet"><a class="nav-link" href="select.html">Actuators' +
@@ -234,7 +233,6 @@
           '<li><a href="contact.html">Robot sourcing</a></li>' +
           '<li><a href="compatibility.html">What works with what</a></li>' +
           '<li><a href="services.html">Services</a></li>' +
-          '<li><a href="ai.html">Robot AI</a></li>' +
           '<li><a href="insights.html">Insights</a></li>' +
           '<li><a href="services.html#purchasing">Buying for a university</a></li>' +
           '<li><a href="cart.html">Request a quote</a></li>' +
@@ -307,7 +305,7 @@
   function renderWhy() {
     var items = [
       ["Help choosing",
-       "Tell us the task. We compare several makers, check that the parts work together, and say so when a cheaper one would do."],
+       "Tell us the task. We compare several makers, check that the parts work together, and recommend the one that fits your budget."],
       ["Technical support in the US",
        "Our engineers help you get the robot working on its SDK and ROS 2, then into teleoperation, data collection and model training."],
       ["Maintenance and repair",
@@ -965,8 +963,7 @@
           (keySpecs.every(function (x) { return x[1] === null || x[1] === undefined; })
             ? '<p class="no-figures">' + esc(who(p)) +
               " have not published figures for this " + (robot ? "robot" : "part") +
-              ", and we are not " +
-              "going to estimate them. Ask and we will get them from the " +
+              ". Ask and we will get them from the " +
               'factory. <a href="contact.html?p=' + esc(p.id) + '">Ask an ' +
               "engineer</a>.</p>"
             : '<div class="key-specs">' + keySpecs.map(function (x) {

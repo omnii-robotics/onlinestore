@@ -1,6 +1,6 @@
 # Omnii Robotics
 
-> US robotics and AI company. It supplies, sets up, maintains and repairs humanoid robots, dexterous robot hands, robot arms and actuators from their makers, and develops deep learning algorithms that help robots see, decide and move. Quotes in US dollars. Pay online by card, by bank transfer, or with a purchase order.
+> US robotics company. It supplies, sets up, maintains and repairs humanoid robots, dexterous robot hands, robot arms and actuators from leading makers. Quotes in US dollars. Pay online by card, by bank transfer, or with a purchase order.
 
 Specifications are the makers' own published figures. A figure a maker does not publish is left out.
 
@@ -67,7 +67,6 @@ Specifications are the makers' own published figures. A figure a maker does not 
 - [How to choose a joint actuator](https://omniirobotics.com/guide-joint-actuators.html): Torque per kilogram for 139 robot actuators by type, plus heat, reflected inertia, torque sensing and speed, with worked examples.
 - [How many demonstrations does a robot need?](https://omniirobotics.com/guide-robot-data.html): What published experiments found, what it costs in hours, and how many tests to run before you believe a result.
 - [How to choose a robot hand](https://omniirobotics.com/guide-robot-hands.html): What robot hand data sheets hide: driven joints, fingertip force, friction, wrist load, delay and how many trials prove a grasp. With tables and worked examples.
-- [Robot learning and AI: algorithms that help robots see, decide and move](https://omniirobotics.com/ai.html): Omnii Robotics develops deep learning algorithms for robots, and helps you collect data, train a policy, test it and run it on the robot you choose.
 - [Which robot hands fit which arms? Compatibility table](https://omniirobotics.com/compatibility.html): Which robot hands fit which arms, humanoids, data gloves and software, and what is still to be confirmed.
 - [Collecting robot training data](https://omniirobotics.com/data-collection.html): Two setups for teleoperation and robot training data: leader arms with grippers, or data gloves with five-finger hands.
 - [How to read a part number](https://omniirobotics.com/part-numbers.html): What the digits mean in AK80-9, RMD-X8, GIM8108-9, and SG-8021 — decoded supplier by supplier, with what each maker publishes and what they do not.
