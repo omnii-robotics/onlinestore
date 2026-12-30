@@ -792,10 +792,19 @@
     "tesollo-mounting-stand": '<path class="b" d="M24 24h16v14H24z"/><path d="M26 24c-9-6-8-14-4-19M38 24c9-6 8-14 4-19M32 24V9"/>' +
       '<path class="a" d="M32 38v16M16 58c0-5 32-5 32 0z"/>'
   };
+  function isTip(o) { return /fingertip/.test(o.name); }
   function handChoices(p) {
     if (p.kind !== "hand") return "";
     var model = modelOf(p);
     var fits = fittingOptions(p);
+    var tips = fits.filter(isTip), rest = fits.filter(function (o) { return !isTip(o); });
+    function card(o) {
+      return '<label class="pick"><input type="' + (isTip(o) ? 'radio" name="tip' : "checkbox") +
+        '" value="' + esc(o.id) + '" data-opt>' +
+        '<svg viewBox="0 0 64 64" aria-hidden="true">' + (OPT_ICON[o.id] || "") + "</svg><span><b>" +
+        esc(shortOption(o).replace("fingertip sensor", "sensor")) + "</b><em>" +
+        esc((/^DG-5F-S/.test(model) && o.pickS) || o.pick || "") + "</em></span></label>";
+    }
     return (/^DG-5F/.test(model)
         ? '<fieldset class="choice"><legend>Which hand</legend>' +
             ["right", "left", "both"].map(function (s, i) {
@@ -804,15 +813,17 @@
                 { right: "Right", left: "Left", both: "One of each" }[s] + "</label>";
             }).join("") + "</fieldset>"
         : "") +
-      (fits.length
-        ? '<fieldset class="choice picks"><legend>Add to the quote (optional)</legend>' +
-            '<div class="pick-grid">' + fits.map(function (o) {
-              return '<label class="pick"><input type="checkbox" value="' + esc(o.id) + '" data-opt>' +
-                '<svg viewBox="0 0 64 64" aria-hidden="true">' + (OPT_ICON[o.id] || "") + "</svg><span><b>" + esc(shortOption(o).replace("fingertip sensor", "sensor")) + "</b><em>" +
-                esc((/^DG-5F-S/.test(model) && o.pickS) || o.pick || "") + "</em></span></label>";
-            }).join("") + "</div>" +
-            '<p class="muted">' + (model === "DG-1F" ? "" : "Standard fingertips come with it. ") +
+      (tips.length
+        ? '<fieldset class="choice picks"><legend>Fingertips (one type per hand)</legend><div class="pick-grid">' +
+            '<label class="pick"><input type="radio" name="tip" value="" data-tip-std checked>' +
+            '<svg viewBox="0 0 64 64" aria-hidden="true">' + TIP + "</svg><span><b>Standard</b><em>Included, no sensor</em></span></label>" +
+            tips.map(card).join("") + "</div>" +
+            '<p class="muted">Want them on only some fingers? Tell us in your request. ' +
             '<a href="#options">See what each one measures and does</a>.</p></fieldset>'
+        : "") +
+      (rest.length
+        ? '<fieldset class="choice picks"><legend>Add to the quote (optional)</legend><div class="pick-grid">' +
+            rest.map(card).join("") + "</div></fieldset>"
         : "");
   }
 
@@ -822,6 +833,7 @@
     var fits = fittingOptions(p);
     if (!fits.length) return "";
     return '<section class="section" id="options"><h2 class="pdp2-h2">Sensors and options</h2>' +
+      (fits.some(isTip) ? '<p class="muted">Each hand takes one type of special fingertip.</p>' : "") +
       '<div class="opt-grid">' + fits.map(function (o) {
         var facts = (small && o.factsS) || o.facts || [];
         return '<div class="opt-card">' + (o.clip && !small ? clip(o) :
@@ -1090,10 +1102,14 @@
       });
     });
 
-    function syncOptions(from, to) {
-      Array.prototype.forEach.call(document.querySelectorAll(from), function (o) {
-        document.querySelector(to + '[value="' + o.value + '"]').checked = o.checked;
+    function syncTwins() {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (o) {
+        document.querySelector('[data-opt-twin][value="' + o.value + '"]').checked = o.checked;
       });
+    }
+    function standardTip() {
+      var std = $("[data-tip-std]");
+      if (std) { std.checked = true; }
     }
     var panel = document.createElement("div");
     panel.className = "pick-panel";
@@ -1124,9 +1140,19 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-opt]"), function (o) {
       o.addEventListener("change", function () { preview(o); });
     });
-    [["[data-opt]", "[data-opt-twin]"], ["[data-opt-twin]", "[data-opt]"]].forEach(function (x) {
-      Array.prototype.forEach.call(document.querySelectorAll(x[0]), function (o) {
-        o.addEventListener("change", function () { syncOptions(x[0], x[1]); });
+    if ($("[data-tip-std]")) {
+      $("[data-tip-std]").addEventListener("change", function () { panel.remove(); });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-opt], [data-tip-std]"), function (o) {
+      o.addEventListener("change", syncTwins);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-opt-twin]"), function (o) {
+      o.addEventListener("change", function () {
+        var opt = document.querySelector('[data-opt][value="' + o.value + '"]');
+        opt.checked = o.checked;
+        if (!o.checked && opt.name === "tip") { standardTip(); }
+        panel.remove();
+        syncTwins();
       });
     });
 
@@ -1138,7 +1164,8 @@
         Cart.add(p.id + (s ? "~" + s : ""), n);
       });
       opts.forEach(function (o) { Cart.add(o.value, 1); o.checked = false; });
-      syncOptions("[data-opt]", "[data-opt-twin]");
+      standardTip();
+      syncTwins();
       panel.remove();
       var said = $("[data-added]");
       said.hidden = false;
