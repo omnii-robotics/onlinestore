@@ -8,10 +8,7 @@ window.SITE = {
   checkoutEndpoint: "",
   paypalClientId: "",
   selfServeMax: 10000,
-  shippingZones: [
-    {"code": "US", "name": "United States", "countries": ["US"],
-     "rates": [{"upTo": 200, "cost": 45}, {"upTo": 5000, "cost": 0}, {"upTo": null, "cost": 350}]}
-  ],
+  shippingZones: [],
   year: 2026
 };
 

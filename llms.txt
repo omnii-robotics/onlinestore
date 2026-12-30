@@ -1,6 +1,6 @@
 # Omnii Robotics
 
-> US company that sells, sets up, maintains and repairs humanoid robots, dexterous robot hands, robot arms and robot actuators. Quotes in US dollars; purchase orders accepted.
+> US company that sells, sets up, maintains and repairs humanoid robots, dexterous robot hands, robot arms and robot actuators. Quotes in US dollars. Pay online by card, by bank transfer, or with a purchase order.
 
 Specifications are the makers' own published figures. A figure a maker does not publish is left out.
 
@@ -72,5 +72,5 @@ Specifications are the makers' own published figures. A figure a maker does not 
 - [How to read a part number](https://omniirobotics.com/part-numbers.html): What the digits mean in AK80-9, RMD-X8, GIM8108-9, and SG-8021 — decoded supplier by supplier, with what each maker publishes and what they do not.
 - [Robot setup, maintenance and repair in the US](https://omniirobotics.com/services.html): Help choosing, setting up, connecting, maintaining and repairing humanoids, dexterous hands and robot arms, from engineers in the US.
 - [Robot sourcing for labs and companies](https://omniirobotics.com/contact.html): Tell us about your robotics or AI project. Our engineers reply within one business day with the robots that fit it, and what it takes to get them running.
-- [Shipping and payment](https://omniirobotics.com/shipping.html): How Omnii Robotics ships and takes payment: US freight rates, quotes and invoices, and international orders.
+- [Shipping and payment](https://omniirobotics.com/shipping.html): How Omnii Robotics ships humanoids, robot hands and robot arms, what your quote includes, and how you can pay.
 - [Returns and warranty](https://omniirobotics.com/returns.html): Omnii Robotics returns and warranty: maker warranties, how we handle a fault, and how to return an item.

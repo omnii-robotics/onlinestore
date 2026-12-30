@@ -545,3 +545,10 @@
 .opt-act input { accent-color: var(--accent); }
 @media (max-width: 480px) { .pick-grid { grid-template-columns: minmax(0, 1fr); } }
 .pdp2-intro { margin: 0 0 14px; color: var(--ink-2); }
+.hit-help { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; background: #f2f5f5; }
+.hit-help .hit-name { font-size: 18px; }
+.hit-help p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.hit-help > a:last-child { font-size: 14px; }
+#hand-finder { scroll-margin-top: 90px; }
+@media (max-width: 480px) { .hit-help .btn { padding-left: 10px; padding-right: 10px; font-size: 13px; } }
+@media (min-width: 621px) and (max-width: 1080px) { .hit-help { grid-column: span 2; } }

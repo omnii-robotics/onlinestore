@@ -310,8 +310,8 @@
        "Our engineers help you get the robot working on its SDK and ROS 2, then into teleoperation, data collection and model training."],
       ["Maintenance and repair",
        "Write to us, not the factory. We find the fault with you, then repair the robot or arrange a replacement with the maker."],
-      ["Easy to purchase",
-       "Quotes in US dollars and purchase orders accepted, so a robot goes through purchasing like any other equipment."]
+      ["Pay the way that suits you",
+       "Pay online by card, by bank transfer, or with a purchase order. Every quote is in US dollars."]
     ];
     $("[data-why]").innerHTML = items.map(function (i) {
       return '<div class="why-item"><h3>' + esc(i[0]) + "</h3><p>" + esc(i[1]) + "</p></div>";
@@ -369,7 +369,7 @@
           return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>";
         }).join("") + "</select></label>";
     }
-    return '<form class="hand-find" data-hand-find><h3>Find a hand in three questions</h3>' +
+    return '<form class="hand-find" id="hand-finder" data-hand-find><h3>Find a hand in three questions</h3>' +
       '<div class="hand-find-q">' +
       pick("task", "What will it do?", [["", "Choose one"],
         ["human", "Human-like manipulation, teleoperation"],
@@ -380,6 +380,12 @@
       pick("on", "What will carry it?", [["light", "A humanoid or small arm"],
         ["big", "A cobot or industrial arm"], ["bench", "A bench stand"]]) +
       '</div><div data-hand-result aria-live="polite"></div></form>';
+  }
+  function helpCard() {
+    return '<div class="hit hit-help"><div class="hit-name">Not sure which hand?</div>' +
+      "<p>Tell us the task, the weight and the arm, and see which ones fit.</p>" +
+      '<a class="btn btn-accent" href="#hand-finder">Answer 3 questions</a>' +
+      '<a href="contact.html">Ask an engineer</a></div>';
   }
   function wireHandFinder() {
     var form = $("[data-hand-find]");
@@ -466,7 +472,8 @@
           '<p class="lede">' + esc(k.when) + "</p></div>" +
         (k.id === "hand" ? handFinder() : "") +
         (k.id === "solution" ? dataSetup() : "") +
-        '<div class="hit-grid robot-hits">' + list.map(robotCard).join("") + "</div>" +
+        '<div class="hit-grid robot-hits">' + list.map(robotCard).join("") +
+          (k.id === "hand" ? helpCard() : "") + "</div>" +
         (k.id === "solution" ? "" :
         '<details class="more"' + (small ? "" : " open") + "><summary>Compare the figures</summary>" +
         '<div class="compare-scroll"><table class="finder-table"><thead><tr>' +
@@ -980,8 +987,8 @@
               "variant yet. Tell us the quantity and we will come back with one.</p>"
             : "") +
           (p.price !== null && p.price !== undefined
-            ? '<p class="muted">Any import tariffs are not included; we confirm them on your quote. ' +
-              '<a href="shipping.html">Shipping rates</a>.</p>'
+            ? '<p class="muted">Shipping and any import tariffs are not included; we confirm both on your quote. ' +
+              '<a href="shipping.html">How shipping works</a>.</p>'
             : "") +
           handChoices(p) +
           '<p class="pdp2-buy">' +
