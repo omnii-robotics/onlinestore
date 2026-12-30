@@ -788,11 +788,14 @@
             }).join("") + "</fieldset>"
         : "") +
       (fits.length
-        ? '<fieldset class="choice"><legend>Add to the quote (optional)</legend>' +
-            fits.map(function (o) {
-              return '<label><input type="checkbox" value="' + esc(o.id) + '" data-opt> ' +
-                esc(shortOption(o)) + "</label>";
-            }).join("") + "</fieldset>"
+        ? '<fieldset class="choice picks"><legend>Add to the quote (optional)</legend>' +
+            '<div class="pick-grid">' + fits.map(function (o) {
+              return '<label class="pick"><input type="checkbox" value="' + esc(o.id) + '" data-opt>' +
+                '<img src="' + esc(o.img) + '" alt=""><span><b>' + esc(shortOption(o).replace("fingertip sensor", "sensor")) + "</b><em>" +
+                esc((/^DG-5F-S/.test(model) && o.pickS) || o.pick || "") + "</em></span></label>";
+            }).join("") + "</div>" +
+            '<p class="muted">' + (model === "DG-1F" ? "" : "Standard fingertips come with it. ") +
+            '<a href="#options">See what each one measures and does</a>.</p></fieldset>'
         : "");
   }
 
@@ -801,14 +804,16 @@
     var small = /^DG-5F-S/.test(modelOf(p));
     var fits = fittingOptions(p);
     if (!fits.length) return "";
-    return '<section class="section"><h2 class="pdp2-h2">Sensors and options</h2>' +
+    return '<section class="section" id="options"><h2 class="pdp2-h2">Sensors and options</h2>' +
       '<div class="opt-grid">' + fits.map(function (o) {
         var facts = (small && o.factsS) || o.facts || [];
         return '<div class="opt-card">' + (o.clip && !small ? clip(o) :
             '<img src="' + esc(o.img) + '" alt="' + esc(o.name) + '" loading="lazy">') +
           "<h3>" + esc(shortOption(o)) + "</h3><p>" + esc(o.highlights[0]) + "</p>" +
           "<ul>" + facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
-          '<a href="product.html?id=' + esc(o.id) + '">Details</a></div>';
+          '<div class="opt-act"><label><input type="checkbox" value="' + esc(o.id) +
+            '" data-opt-twin> Add to the quote</label>' +
+          '<a href="product.html?id=' + esc(o.id) + '">Details</a></div></div>';
       }).join("") + "</div></section>";
   }
   function clip(o) {
@@ -1097,6 +1102,17 @@
       });
     });
 
+    function syncOptions(from, to) {
+      Array.prototype.forEach.call(document.querySelectorAll(from), function (o) {
+        document.querySelector(to + '[value="' + o.value + '"]').checked = o.checked;
+      });
+    }
+    [["[data-opt]", "[data-opt-twin]"], ["[data-opt-twin]", "[data-opt]"]].forEach(function (x) {
+      Array.prototype.forEach.call(document.querySelectorAll(x[0]), function (o) {
+        o.addEventListener("change", function () { syncOptions(x[0], x[1]); });
+      });
+    });
+
     $("[data-add]").addEventListener("click", function () {
       var n = Math.max(1, Math.min(999, parseInt($("[data-qty]").value, 10) || 1));
       var side = (document.querySelector("[name=side]:checked") || {}).value;
@@ -1105,6 +1121,7 @@
         Cart.add(p.id + (s ? "~" + s : ""), n);
       });
       opts.forEach(function (o) { Cart.add(o.value, 1); o.checked = false; });
+      syncOptions("[data-opt]", "[data-opt-twin]");
       var said = $("[data-added]");
       said.hidden = false;
       said.innerHTML = esc(n + " × " + p.name +
