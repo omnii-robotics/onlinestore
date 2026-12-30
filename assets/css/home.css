@@ -470,3 +470,4 @@
   .hdr-nav .nav-link { padding: 8px 5px; font-size: 14px; }
 }
 @media (min-width: 901px) { .hdr-nav .nav > li:last-child .submenu { left: auto; right: 0; } }
+@media (max-width: 374px) { .hdr-link[href="contact.html"] { display: none; } .nav-start { display: list-item; } }

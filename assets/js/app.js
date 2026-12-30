@@ -192,7 +192,7 @@
               { humanoid: "Humanoids", arm: "Robot arms", hand: "Dexterous hands", solution: "Solutions" }[k] + "</a></li>";
           }).join("") +
           '<li><a class="nav-link" href="insights.html">Insights</a></li>' +
-          '<li class="nav-start"><a class="nav-link" href="contact.html">Sourcing</a></li>' +
+          '<li class="nav-start"><a class="nav-link" href="contact.html">Robot sourcing</a></li>' +
           '<li class="has-menu nav-quiet"><a class="nav-link" href="select.html">Actuators' +
             '<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" ' +
             'fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>' +
@@ -206,7 +206,7 @@
         "</ul></nav>" +
         '<div class="header-tools">' +
           '<a class="hdr-link" href="services.html">Services</a>' +
-          '<a class="hdr-link" href="contact.html">Sourcing</a>' +
+          '<a class="hdr-link" href="contact.html">Robot sourcing</a>' +
           '<a class="cart-link" href="cart.html" aria-label="Your cart">Cart' +
             '<b data-cart-count hidden></b></a>' +
         "</div>" +
@@ -230,7 +230,7 @@
           '<li><a href="select.html">All actuators</a></li>' +
         "</ul></div>" +
         "<div><h4>Help</h4><ul>" +
-          '<li><a href="contact.html">Sourcing</a></li>' +
+          '<li><a href="contact.html">Robot sourcing</a></li>' +
           '<li><a href="compatibility.html">What works with what</a></li>' +
           '<li><a href="services.html">Services</a></li>' +
           '<li><a href="insights.html">Insights</a></li>' +
