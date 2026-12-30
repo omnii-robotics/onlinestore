@@ -796,7 +796,7 @@
         : "");
   }
 
-  function handOptions(p) {
+  function sensorOptions(p) {
     if (p.kind !== "hand") return "";
     var small = /^DG-5F-S/.test(modelOf(p));
     var fits = fittingOptions(p);
@@ -1003,7 +1003,7 @@
         ? '<section class="section"><h2 class="pdp2-h2">See it work</h2><div class="opt-clip">' +
           clip(p) + "</div></section>"
         : "") +
-      videos(p) + handOptions(p) +
+      videos(p) + sensorOptions(p) +
       (p.drawing
         ? '<section class="section"><h2 class="pdp2-h2">Size</h2><a class="size-draw" href="' +
           esc(p.drawing) + '" target="_blank" rel="noopener"><img src="' + esc(p.drawing) +
