@@ -217,7 +217,7 @@
         '<div class="footer-about"><a class="brand" href="index.html" aria-label="' +
           esc(S.brand) + ' home">' + wordmark("omnii-ai-f") + "<span>ROBOTICS</span></a>" +
           "<p class=\"muted\">Robots for physical AI, set up, maintained and repaired by " +
-          "robotics and AI engineers in the US.</p></div>" +
+          "robotics and AI engineers in the U.S.</p></div>" +
         "<div><h4>Robots</h4><ul>" +
           ["humanoid", "hand", "arm", "solution"].map(function (id) {
             var k = KINDS.filter(function (x) { return x.id === id; })[0];
@@ -306,12 +306,12 @@
     var items = [
       ["Help choosing",
        "Tell us the task. We compare several makers, check that the parts work together, and recommend the one that fits your budget."],
-      ["Technical support in the US",
+      ["Technical support in the U.S.",
        "Our engineers help you get the robot working on its SDK and ROS 2, then into teleoperation, data collection and model training."],
       ["Maintenance and repair",
        "Write to us, not the factory. We find the fault with you, then repair the robot or arrange a replacement with the maker."],
       ["Pay the way that suits you",
-       "Pay online by card, by bank transfer, or with a purchase order. Every quote is in US dollars."]
+       "Pay online by card, by bank transfer, or with a purchase order. Every quote is in U.S. dollars."]
     ];
     $("[data-why]").innerHTML = items.map(function (i) {
       return '<div class="why-item"><h3>' + esc(i[0]) + "</h3><p>" + esc(i[1]) + "</p></div>";
@@ -1031,7 +1031,7 @@
         '<p class="muted" style="font-size:13px;max-width:640px;margin-top:16px">' +
           (robot
             ? "Figures are as " + esc(who(p)) + " publish them. Lead time, " +
-              "freight and US support come back with the quote."
+              "freight and U.S. support come back with the quote."
             : "Rated torque depends on the bus voltage and the thermal limit it was measured at. " +
               "The last row is that condition. Where it says the figure is unverified or not " +
               "published, treat it as a starting point and ask before you commit.") + "</p>" +
