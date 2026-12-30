@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask an engineer — Omnii Robotics</title>
+<title>Start a project — Omnii Robotics</title>
 <meta name="description" content="Tell us about your robotics or AI project. Our engineers reply within one business day with the robots that fit it, and what it takes to get them running.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico" sizes="48x48">
@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://omniirobotics.com/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omnii Robotics">
-<meta property="og:title" content="Ask an engineer — Omnii Robotics">
+<meta property="og:title" content="Start a project — Omnii Robotics">
 <meta property="og:description" content="Tell us about your robotics or AI project. Our engineers reply within one business day with the robots that fit it, and what it takes to get them running.">
 <meta property="og:url" content="https://omniirobotics.com/contact.html">
 <meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
@@ -25,11 +25,11 @@
 
 <section class="page-head compact">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">Store</a><span>/</span>Ask an engineer</div>
-    <h1>Tell us about your project</h1>
-    <p class="lede">What the robot has to do, where it will work and what you want to
-      train it on. One of our engineers comes back with the hardware that fits and
-      what it takes to get it running.</p>
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span>Start a project</div>
+    <h1>Start a project</h1>
+    <p class="lede">Tell us the job and we find the robot for it, plus what it takes to get it
+      running. No finished plan needed. For a quick question, your name, email and a
+      line of text are enough.</p>
   </div>
 </section>
 
@@ -82,9 +82,29 @@
           <option>Maintenance or repair</option>
         </select></div>
 
-      <div class="full"><label class="lbl" for="a-msg">Tell us more</label>
+      <div><label class="lbl" for="a-place">Where it will work</label>
+        <select class="field" id="a-place" name="environment">
+          <option value="">Choose one</option>
+          <option>Lab or classroom</option>
+          <option>Factory or warehouse</option>
+          <option>Shop, office or public space</option>
+          <option>Outdoors</option>
+          <option>Something else</option>
+        </select></div>
+      <div><label class="lbl" for="a-budget">Budget for the project (optional)</label>
+        <select class="field" id="a-budget" name="budget">
+          <option value="">Not set yet</option>
+          <option>Under $25,000</option>
+          <option>$25,000 to $100,000</option>
+          <option>$100,000 to $250,000</option>
+          <option>More than $250,000</option>
+        </select></div>
+
+      <div class="full"><label class="lbl" for="a-have">Robots or software you already have (optional)</label>
+        <input class="field" id="a-have" name="existing_equipment"></div>
+      <div class="full"><label class="lbl" for="a-msg">What does the robot have to do?</label>
         <textarea class="field" id="a-msg" name="message" rows="5"
-          placeholder="What the robot has to do, the robots you are considering, your software stack (ROS 2, Isaac, LeRobot…), and anything that rules a choice in or out."></textarea></div>
+          placeholder="For example: pick 200 g bottles from a bin and stand them in a tray, 8 hours a day."></textarea></div>
     </div>
 
     <input type="hidden" name="site" value="omniirobotics.com">
@@ -108,6 +128,15 @@
         will need and the setup work, so you can plan the whole project.</li>
       <li><strong>An honest answer.</strong> If a cheaper robot will do the job, or
         nothing we carry will, we will say so.</li>
+    </ol>
+    <h3 style="margin-top:30px">What happens next</h3>
+    <ol class="next-steps">
+      <li><strong>We read it and ask what is missing.</strong> An engineer replies
+        within one business day.</li>
+      <li><strong>We check that the parts fit.</strong> Mounting, weight, power, data
+        and software. See <a href="compatibility.html">what works with what</a>.</li>
+      <li><strong>You get a quote.</strong> Hardware, freight and any help you asked for, on
+        separate lines.</li>
     </ol>
     <h3 style="margin-top:30px">If you already know what you want</h3>
     <p class="muted">Go straight to <a href="robots.html">the robots</a>, add them to

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collecting robot training data — Omnii Robotics</title>
+<meta name="description" content="Two setups for teleoperation and robot training data: leader arms with grippers, or data gloves with five-finger hands.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/data-collection.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="Collecting robot training data — Omnii Robotics">
+<meta property="og:description" content="Two setups for teleoperation and robot training data: leader arms with grippers, or data gloves with five-finger hands.">
+<meta property="og:url" content="https://omniirobotics.com/data-collection.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span><a href="robots.html#solution">Solutions</a><span>/</span>Data collection</div>
+
+    <h1>Collect your own robot training data</h1>
+    <p class="lede">A person does the task through the robot. The robot records every movement, and a model
+      learns from it. Here are two ways to set that up, depending on the hand your task needs.</p>
+
+    <img class="doc-shot" src="assets/img/openarm/openarm-2-0-bimanual-1.jpg" alt="OpenArm 2.0 bimanual robot arms on a pillar">
+
+    <h2>Which one do you need?</h2>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th></th><th>1. Leader arms and grippers</th><th>2. Gloves and five-finger hands</th></tr></thead>
+      <tbody>
+        <tr><td><b>Best for</b></td><td>Picking, placing, folding, opening, packing</td><td>Tools, buttons, in-hand turning, anything two fingers cannot do</td></tr>
+        <tr><td><b>You move</b></td><td>A light copy of the robot arm</td><td>Your own hand in a data glove</td></tr>
+        <tr><td><b>It records</b></td><td>Arm joints, gripper and a camera in each gripper</td><td>Arm joints, 20 finger joints, and touch if you add sensors</td></tr>
+        <tr><td><b>Status</b></td><td><span class="fit fit-yes">Supported</span><br>One maker, one system</td><td><span class="fit fit-ask">To confirm</span><br>Quoted as a project</td></tr>
+        <tr><td><b>Start here if</b></td><td>This is your first robot learning project</td><td>You have a task that a gripper has already failed at</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>1. Leader arms and grippers</h2>
+    <p><a href="product.html?id=openarm-2-0-bimanual-leader">OpenArm 2.0 with leader arms</a> is two 7-joint arms with grippers, and a
+      second light pair that you move by hand. The robot follows. It records in the LeRobot format, which
+      many open-source training tools read.</p>
+    <ul class="doc-list">
+      <li><b>In the set:</b> two arms on a pillar, two grippers with cameras, and the leader arms.</li>
+      <li><b>You also need:</b> a computer with a GPU for training, a camera with a view of the whole table, and
+        a bench.</li>
+    </ul>
+
+    <h2>2. Gloves and five-finger hands</h2>
+    <p>This pairs OpenArm with two <a href="product.html?id=tesollo-dg-5f-s">Tesollo DG-5F-S hands</a> and MANUS data
+      gloves. Tesollo publishes the software that turns glove motion into finger motion. Three parts are still
+      project work, and we scope them with you first:</p>
+    <ul class="doc-list">
+      <li><b>Mounting.</b> OpenArm has its own gripper mount, so each hand needs an adapter.</li>
+      <li><b>Arm motion.</b> Gloves track fingers. Moving the arm needs a tracker on each wrist and software to
+        follow it.</li>
+      <li><b>Power and timing.</b> Each hand needs its own 24 V supply, and all the recordings must share one clock.</li>
+    </ul>
+    <p>Each hand weighs 880 g, which leaves about 3.2 kg of the arm&rsquo;s 4.1 kg nominal payload before the adapter and
+      cables. Gloves, trackers and the glove license are separate lines on the quote.</p>
+
+    <h2>How a project runs</h2>
+    <ul class="doc-list">
+      <li><b>Agree on one task.</b> Something a person can finish through the robot in under 15 seconds.</li>
+      <li><b>Agree on what to record.</b> Joints, cameras and touch, and the file format your training code reads.</li>
+      <li><b>Set up and check.</b> We get it moving safely with you and check that the recordings line up in time.</li>
+      <li><b>Record, train, test.</b> Start with about 50 demonstrations, then fix what fails.</li>
+    </ul>
+    <p>How much data is enough? Read <a href="guide-robot-data.html">what published experiments found</a>.</p>
+
+    <h2>Tell us</h2>
+    <p>The task, the objects, whether you already have an arm, and the software you train with. We come back
+      with a parts list and say which parts still need work.</p>
+    <p><a class="btn btn-accent" href="contact.html">Start a project</a>
+      <a class="btn btn-line" href="compatibility.html">What works with what</a></p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

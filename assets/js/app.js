@@ -205,7 +205,7 @@
         "</ul></nav>" +
         '<div class="header-tools">' +
           '<a class="hdr-link" href="services.html">Services</a>' +
-          '<a class="hdr-link" href="contact.html">Ask an engineer</a>' +
+          '<a class="hdr-link" href="contact.html">Start a project</a>' +
           '<a class="cart-link" href="cart.html" aria-label="Your cart">Cart' +
             '<b data-cart-count hidden></b></a>' +
         "</div>" +
@@ -229,7 +229,8 @@
           '<li><a href="select.html">All actuators</a></li>' +
         "</ul></div>" +
         "<div><h4>Help</h4><ul>" +
-          '<li><a href="contact.html">Ask an engineer</a></li>' +
+          '<li><a href="contact.html">Start a project</a></li>' +
+          '<li><a href="compatibility.html">What works with what</a></li>' +
           '<li><a href="services.html">Services</a></li>' +
           '<li><a href="insights.html">Insights</a></li>' +
           '<li><a href="services.html#purchasing">Buying for a university</a></li>' +
@@ -421,13 +422,14 @@
         "communication before you order."],
       ["Choose the control", "ROS 2 or the SDK for research. Plugins for Universal Robots and " +
         "Techman arms, or Modbus, for automation."],
-      ["Add teleoperation", "Collecting data? The DG-5F-M works with a MANUS data glove. For other " +
+      ["Add teleoperation", "Collecting data? The DG-5F-M and DG-5F-S work with MANUS data gloves. For other " +
         "hands, ask us what is supported."]
     ];
     return '<div class="how-buy"><h3>How to buy a robot hand</h3><ol class="step-grid">' +
       steps.map(function (s) {
         return "<li><b>" + esc(s[0]) + "</b><p>" + esc(s[1]) + "</p></li>";
-      }).join("") + '</ol><p><a class="btn btn-line" href="guide-robot-hands.html">Read the hand buying guide</a></p></div>';
+      }).join("") + '</ol><p><a class="btn btn-line" href="guide-robot-hands.html">Read the hand buying guide</a> ' +
+      '<a class="btn btn-line" href="compatibility.html">What works with what</a></p></div>';
   }
   function handOptions() {
     var k = KINDS.filter(function (x) { return x.id === "option"; })[0];
@@ -437,6 +439,14 @@
       ")</summary>" +
       '<p class="muted" style="margin:6px 0 18px">' + esc(k.when) + "</p>" +
       '<div class="hit-grid robot-hits">' + list.map(robotCard).join("") + "</div></details>";
+  }
+
+  function dataSetup() {
+    var r = find("openarm-2-0-bimanual-leader");
+    return '<a class="insight" style="margin:0 0 28px" href="data-collection.html">' + (r ? shot(r) : "") +
+      "<span><b>Collect your own robot training data</b>" +
+      "Leader arms and grippers, or data gloves and five-finger hands. What each one records, " +
+      "and what it takes to set up.</span></a>";
   }
 
   function pageRobots() {
@@ -454,6 +464,7 @@
         '<div class="section-head"><h2>' + esc(k.name) + "</h2>" +
           '<p class="lede">' + esc(k.when) + "</p></div>" +
         (k.id === "hand" ? handFinder() : "") +
+        (k.id === "solution" ? dataSetup() : "") +
         '<div class="hit-grid robot-hits">' + list.map(robotCard).join("") + "</div>" +
         (k.id === "solution" ? "" :
         '<details class="more"' + (small ? "" : " open") + "><summary>Compare the figures</summary>" +

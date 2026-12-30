@@ -23,7 +23,7 @@ window.ROBOT_KINDS = [
  {
   "id": "solution",
   "name": "Solutions",
-  "when": "Complete cells built round an arm, delivered as one kit: palletizing workstations, and the covers that let a cobot work on a food line."
+  "when": "Complete setups for one job: collecting robot training data, palletizing, and working on a food line."
  }
 ];
 window.ROBOT_MAKERS = {"fairino": "Fairino", "agilex": "AgileX Robotics", "booster": "Booster Robotics", "hightorque": "HighTorque Robotics", "wuji": "Wuji", "paxini": "PaXini", "linkerbot": "Linkerbot", "inspire": "Inspire Robots", "sharpa": "Sharpa", "tesollo": "Tesollo", "openarm": "OpenArm"};

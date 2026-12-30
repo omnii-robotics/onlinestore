@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What works with what — Omnii Robotics</title>
+<meta name="description" content="Which robot hands fit which arms, humanoids, data gloves and software, and what is still to be confirmed.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://omniirobotics.com/compatibility.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnii Robotics">
+<meta property="og:title" content="What works with what — Omnii Robotics">
+<meta property="og:description" content="Which robot hands fit which arms, humanoids, data gloves and software, and what is still to be confirmed.">
+<meta property="og:url" content="https://omniirobotics.com/compatibility.html">
+<meta property="og:image" content="https://omniirobotics.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="doc">
+
+<div id="site-header"></div>
+
+<section class="section doc">
+  <div class="wrap-narrow">
+    <div class="crumbs"><a href="index.html">Store</a><span>/</span>What works with what</div>
+
+    <h1>What works with what</h1>
+    <p class="lede">Will this hand fit that arm? Here is what the makers&rsquo; own documents say,
+      and what nobody has confirmed yet.</p>
+
+    <ul class="doc-list fit-key">
+      <li><span class="fit fit-yes">Supported</span> The maker publishes a plugin, driver or worked example for this pair.</li>
+      <li><span class="fit fit-work">Fits, needs setup</span> It bolts on, and the software connection is work we or you still have to do.</li>
+      <li><span class="fit fit-ask">To confirm</span> A mount, power or data detail is missing. Ask us before you order.</li>
+      <li><span class="fit fit-no">Not a fit</span> A published figure rules it out.</li>
+    </ul>
+
+    <h2>Tesollo hands on robot arms</h2>
+    <p>Each hand comes with an adapter frame for the ISO 9409-1-50-4-M6 flange: four M6 screws on a
+      50 mm circle. The short-wrist DG-5F-M does not include the frame.</p>
+    <div class="tbl tbl-why"><table class="doc-table">
+      <thead><tr><th>Robot arm</th><th>DG-5F-M, 4F, 3F-M, 2F, 1F</th><th>DG-5F-S</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Universal Robots</td><td><span class="fit fit-yes">Supported</span></td><td><span class="fit fit-work">Fits, needs setup</span></td><td>Tesollo publishes a URCap plugin. It is not listed for the DG-5F-S. Check your model&rsquo;s flange and payload</td></tr>
+        <tr><td>Techman Robot</td><td><span class="fit fit-yes">Supported</span></td><td><span class="fit fit-work">Fits, needs setup</span></td><td>Tesollo publishes a TMflow 2 plugin. It is not listed for the DG-5F-S. Check your model&rsquo;s flange and payload</td></tr>
+        <tr><td>Fairino FR3, FR5, FR10, FR16</td><td><span class="fit fit-work">Fits, needs setup</span></td><td><span class="fit fit-work">Fits, needs setup</span></td><td>The flange matches. No plugin from either maker, so it runs through the SDK, ROS 2 or Modbus</td></tr>
+        <tr><td>OpenArm 2.0</td><td><span class="fit fit-ask">To confirm</span></td><td><span class="fit fit-ask">To confirm</span></td><td>It has its own gripper mount, so an adapter has to be made. Both sides have ROS 2 packages</td></tr>
+        <tr><td>AgileX NERO</td><td><span class="fit fit-ask">To confirm</span></td><td><span class="fit fit-ask">To confirm</span></td><td>We have not confirmed the wrist flange</td></tr>
+        <tr><td>AgileX PiPER</td><td><span class="fit fit-no">Not a fit</span><br>DG-5F-M and DG-4F</td><td><span class="fit fit-ask">To confirm</span></td><td>Those two use up the arm&rsquo;s whole 1.5 kg payload. For lighter hands, the wrist flange is not confirmed</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>What the arm can still lift</h2>
+    <p>The arm&rsquo;s rated payload, less the weight of the hand. Take off the adapter and cables too.
+      The hand has its own limit, which may be lower.</p>
+    <div class="tbl"><table class="doc-table">
+      <thead><tr><th>Robot arm</th><th>DG-5F-M</th><th>DG-4F</th><th>DG-3F-M</th><th>DG-5F-S</th><th>DG-2F</th></tr></thead>
+      <tbody>
+        <tr><td>Fairino FR16</td><td>14.2 kg</td><td>14.5 kg</td><td>14.9 kg</td><td>15.1 kg</td><td>15.2 kg</td></tr>
+        <tr><td>Fairino FR10</td><td>8.2 kg</td><td>8.5 kg</td><td>8.9 kg</td><td>9.1 kg</td><td>9.2 kg</td></tr>
+        <tr><td>Fairino FR5</td><td>3.2 kg</td><td>3.5 kg</td><td>3.9 kg</td><td>4.1 kg</td><td>4.2 kg</td></tr>
+        <tr><td>OpenArm 2.0, each arm</td><td>2.3 kg</td><td>2.6 kg</td><td>3.0 kg</td><td>3.2 kg</td><td>3.3 kg</td></tr>
+        <tr><td>Fairino FR3</td><td>1.2 kg</td><td>1.5 kg</td><td>1.9 kg</td><td>2.1 kg</td><td>2.2 kg</td></tr>
+        <tr><td>AgileX NERO</td><td>1.2 kg</td><td>1.5 kg</td><td>1.9 kg</td><td>2.1 kg</td><td>2.2 kg</td></tr>
+        <tr><td>AgileX PiPER</td><td>&mdash;</td><td>&mdash;</td><td>0.4 kg</td><td>0.6 kg</td><td>0.7 kg</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">For OpenArm we used the 4.1 kg nominal figure, not the 6.0 kg peak.</p>
+
+    <h2>Power and data at the wrist</h2>
+    <ul class="doc-list">
+      <li><b>Power.</b> Tesollo hands take 24 V and up to 10 A. A robot arm&rsquo;s wrist connector often
+        supplies far less, so plan a separate 24 V supply and a cable along the arm.</li>
+      <li><b>Data.</b> The DG-5F-S talks over Ethernet. The larger hands also offer Modbus RTU.
+        Arms that use CAN, such as AgileX and OpenArm, need the hand on its own line to the computer.</li>
+    </ul>
+
+    <h2>Hands on humanoids</h2>
+    <div class="tbl tbl-why"><table class="doc-table">
+      <thead><tr><th>Humanoid</th><th>Tesollo hand</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Booster T2</td><td><span class="fit fit-ask">To confirm</span></td><td>The wrist mount, 24 V power and data connection are not confirmed</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Teleoperation</h2>
+    <div class="tbl tbl-why"><table class="doc-table">
+      <thead><tr><th>You wear or hold</th><th>It drives</th><th>Status</th><th>What to know</th></tr></thead>
+      <tbody>
+        <tr><td>MANUS Metagloves Pro</td><td>DG-5F-M, DG-5F-S</td><td><span class="fit fit-yes">Supported</span></td><td>Tesollo publishes the hand-motion software for Linux and Windows. It needs a MANUS license with SDK access</td></tr>
+        <tr><td>MANUS gloves and VIVE trackers</td><td>DG-5F and a Rainbow Robotics RB5 arm</td><td><span class="fit fit-yes">Supported</span></td><td>Tesollo&rsquo;s worked example. For another arm, the arm half has to be rewritten</td></tr>
+        <tr><td>OpenArm leader arms</td><td>OpenArm 2.0</td><td><span class="fit fit-yes">Supported</span></td><td>They drive the arm and its gripper, not a five-finger hand</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Software</h2>
+    <ul class="doc-list">
+      <li><b>ROS 2.</b> Tesollo supports Humble and Jazzy. OpenArm, AgileX and Fairino arms have ROS 2
+        packages too.</li>
+      <li><b>NVIDIA Jetson and other ARM computers.</b> The compiled SDK library in Tesollo&rsquo;s ROS 2 package is
+        for x86-64 only. On ARM, that one package has to be left out.</li>
+      <li><b>Simulation.</b> Tesollo publishes Isaac models for its five-finger hands. OpenArm has MuJoCo
+        and Isaac Lab models.</li>
+    </ul>
+
+    <h2>Your robot is not here?</h2>
+    <p>Send us the arm&rsquo;s model and what it has to pick up. We check mounting, weight, power and
+      data before you order, at no charge.</p>
+    <p><a class="btn btn-accent" href="contact.html">Start a project</a>
+      <a class="btn btn-line" href="guide-hand-on-arm.html">How to check it yourself</a></p>
+
+    <h2>Where this comes from</h2>
+    <ul class="doc-list">
+      <li>Tesollo <a href="https://www.tesollo.com/products/grippers/dg-5f-m">hardware manuals and plugins</a>,
+        <a href="https://github.com/tesollodelto/tesollo_retargeting">glove software</a>,
+        <a href="https://github.com/tesollodelto/tesollo_teleoperation">arm and glove example</a> and
+        <a href="https://github.com/tesollodelto/tesollo_ros2">ROS 2 packages</a></li>
+      <li>OpenArm <a href="https://docs.openarm.dev/hardware/openarm-2.0/general">payload definition</a></li>
+      <li>Fairino <a href="https://fairino-doc-en.readthedocs.io/latest/CobotsManual/installation.html">installation manual</a>,
+        end flange drawing</li>
+    </ul>
+    <p class="muted">Checked December 29, 2026. Makers change their products, so we check again on every quote.</p>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/robots.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
