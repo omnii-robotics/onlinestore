@@ -215,7 +215,7 @@
       '<footer class="site-footer"><div class="wrap footer-grid">' +
         '<div class="footer-about"><a class="brand" href="index.html" aria-label="' +
           esc(S.brand) + ' home">' + wordmark("omnii-ai-f") + "<span>ROBOTICS</span></a>" +
-          "<p class=\"muted\">Robots for embodied AI, set up, maintained and repaired by " +
+          "<p class=\"muted\">Robots for physical AI, set up, maintained and repaired by " +
           "robotics and AI engineers in the US.</p></div>" +
         "<div><h4>Robots</h4><ul>" +
           ["humanoid", "hand", "arm", "solution"].map(function (id) {
